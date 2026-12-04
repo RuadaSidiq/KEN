@@ -1,0 +1,40 @@
+@use "sass:math";
+
+// The perspective cube sits in the bottom left corner of an image, mirroring
+// the blue Kenhub logo that Thumbor stamps into its bottom right corner:
+// 10px from the side and 11px from the bottom. Sized as a share of the image,
+// it scales along with it. Needs a square image box to be placed in.
+@mixin perspective_like_logo($image-size, $logo-size) {
+  & > .perspective {
+    left: math.percentage(math.div(10, $image-size));
+    bottom: math.percentage(math.div(11, $image-size));
+    height: math.percentage(math.div($logo-size, $image-size));
+  }
+}
+
+// the versions of image_thumbor.rb: the gallery and fullscreen images carry
+// a 58px logo, the small gallery images a 29px one
+@mixin gallery_perspective() {
+  @include perspective_like_logo(680, 58);
+}
+
+@mixin small_gallery_perspective() {
+  @include perspective_like_logo(413, 29);
+}
+
+@mixin fullscreen_perspective() {
+  @include perspective_like_logo(1000, 58);
+}
+
+.perspective {
+  display: block;
+  position: absolute;
+  z-index: 11;
+
+  // as wide as the cube is for its height: the medial cubes are wider
+  & > .perspective-image {
+    display: block;
+    height: 100%;
+    width: auto;
+  }
+}

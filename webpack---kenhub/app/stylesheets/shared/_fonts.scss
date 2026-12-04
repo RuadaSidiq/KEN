@@ -1,0 +1,51 @@
+@mixin fontface($name, $file, $weight: normal, $style: normal){
+  @font-face {
+    font-family: "#{$name}";
+    src: url("~#{$file}.woff2") format("woff2");
+    font-weight: $weight;
+    font-style: $style;
+  }
+}
+
+@include fontface(PlutoSansRegular, "fonts/29357C_0_0", 400, normal);
+@include fontface(PlutoSansLight, "fonts/29357C_1_0", 400, normal);
+@include fontface(PlutoSansMedium, "fonts/29357C_2_0", 400, normal);
+@include fontface(PlutoLightItalic, "fonts/34DE92_0_0", 400, normal);
+
+// Roboto Medium for the Google sign-in button, subset by Google Fonts to
+// the glyphs of "Continue with Google" (5 KB) and served from here instead
+// of a render-blocking fonts.googleapis.com stylesheet. Its own name keeps
+// font stacks that list Roboto from mixing it with their fallback font.
+@font-face {
+  font-family: "Roboto Google Sign-in";
+  src: url("~fonts/google_fonts_subset.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+43, U+47, U+57, U+61, U+63, U+65, U+67-69, U+6C-6F, U+72, U+74-77;
+}
+
+@font-face {
+  font-family: "TrainerIcons";
+  src: url("@kenhub-gmbh/trainer/lib/assets/fonts/TrainerIcons.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+}
+
+svg.fa {
+  height: 1em;
+  width: 1em;
+  display: inline-flex;
+  align-self: center;
+  fill: currentColor;
+  flex-shrink: 0;
+}
+
+// Align SVG icons to the text baseline when used
+// alongside text
+// https://blog.prototypr.io/align-svg-icons-to-text-and-say-goodbye-to-font-icons-d44b3d7b26b4
+
+.align-baseline {
+  position: relative;
+  top: .125em;
+}

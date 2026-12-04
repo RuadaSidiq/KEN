@@ -1,0 +1,1050 @@
+@use "../variables" as *;
+
+.embedded-study-session {
+  border: 1px solid $gray-border;
+  border-radius: 8px;
+  overflow: hidden;
+  // basic minimal height for lazy loaded container
+  min-height: 150px;
+  font-family: var(--regular);
+  color: $gray-text;
+  background-color: $white;
+
+  &.has-next-session-banner {
+    border-color: $logo-blue;
+  }
+
+  // --- Redesigned hero (TRL-10098) ---
+  &__next-session-banner {
+    background-color: $logo-blue-bg;
+    color: $logo-blue;
+    text-align: center;
+    padding: 15px 10px;
+    font-size: 14px;
+    font-family: var(--regular);
+    border-bottom: 1px solid $logo-blue;
+  }
+
+  &__hero {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: 15px 20px 20px;
+    overflow: hidden;
+    color: $white;
+
+    @media #{$xs} {
+      padding: 15px 16px 16px;
+    }
+  }
+
+  &__hero-background {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+  }
+
+  &__hero-thumb {
+    z-index: 1;
+    width: 90px;
+    height: 90px;
+    border-radius: 8px;
+    background-color: $white;
+  }
+
+  &__hero-image {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: blur(2px);
+  }
+
+  &__hero-gradient {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to bottom,
+      rgba(58, 80, 98, 0) 15%,
+      #3a5062 100%
+    );
+  }
+
+  &__hero-content {
+    gap: 10px;
+    margin: 70px 0 15px;
+    display: flex;
+    flex-direction: row;
+    align-items: flex-end;
+  }
+
+  &__hero-stack {
+    flex: 1;
+    display: flex;
+    position: relative;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  &__badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: $logo-blue;
+    color: $white;
+    font-family: var(--medium);
+    font-size: 10px;
+    line-height: 10px;
+    padding: 6px 12px;
+    border-radius: 100px;
+    text-transform: uppercase;
+  }
+
+  &__hero-actions {
+    position: absolute;
+    right: 20px;
+    top: 15px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    z-index: 10;
+  }
+
+  &__gear,
+  &__admin-link {
+    background: none;
+    border: none;
+    color: $logo-blue;
+    cursor: pointer;
+    height: 30px;
+    width: 30px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    &:hover {
+      opacity: 0.85;
+    }
+
+    & .fa {
+      width: 16px;
+      height: 16px;
+    }
+  }
+
+  &__admin-link {
+    text-decoration: none;
+  }
+
+  h2 {
+    color: $white;
+    font-family: var(--regular);
+    font-size: 18px;
+    line-height: 27px;
+    border: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  & .btn.btn-primary {
+    width: 100%;
+    height: auto;
+    min-height: 45px;
+    padding: 5px 10px;
+    z-index: 1;
+
+    & .fa {
+      font-size: 12px;
+    }
+
+    & .number {
+      font-family: var(--regular);
+      font-size: 12px;
+      color: rgba($white, .75);
+      text-transform: none;
+      white-space: nowrap;
+    }
+  }
+
+
+  &__content-panel {
+    background-color: $white;
+  }
+
+  &__content-panel-header {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: transparent;
+    border: 0;
+    padding: 10px 20px;
+    font-family: var(--regular);
+    font-size: 12px;
+    line-height: 1.5;
+    color: $gray-text;
+    cursor: pointer;
+
+    &:hover {
+      background-color: $gray-bg-light;
+    }
+  }
+
+  &__content-panel-header-icon {
+    width: 11px;
+    height: 11px;
+    color: $gray-text-light;
+    flex-shrink: 0;
+  }
+
+  &__content-panel-header-label {
+    flex: 1;
+    text-align: left;
+  }
+
+  &__content-panel-header-chevron.fa {
+    width: 10px;
+    height: 10px;
+    color: $gray-text-light;
+  }
+
+  &__content-panel-body {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    padding: 15px 20px;
+    background-color: $gray-bg-light;
+    border-top: 1px solid $gray-border;
+  }
+
+  &__content-panel-body &__content-panel-intro {
+    margin: 0;
+    font-family: var(--regular);
+    font-size: 12px;
+    line-height: 1.5;
+    color: $gray-text;
+  }
+
+  &__content-panel-grid {
+    columns: 2;
+    column-gap: 6px;
+
+    @media #{$sm} {
+      columns: 1;
+    }
+  }
+
+  &__toast {
+    background-color: #fdecea;
+    color: $red;
+    padding: 10px 20px;
+    font-size: 13px;
+    border-top: 1px solid #f5c2c0;
+  }
+  // --- end redesigned hero ---
+
+  & p.tiny {
+    color: $gray-text;
+    font-family: var(--regular);
+    font-size: 14px;
+    line-height: 20px;
+    margin: 0;
+  }
+
+  & .embedded-study-session__description {
+    margin-right: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    background-color: $white;
+
+    @media #{$sm} {
+      display: none;
+      text-align: center;
+      margin: 0;
+    }
+
+    &.never-quizzed {
+      @media #{$sm} {
+        display: block;
+        text-align: left;
+        padding: 10px;
+      }
+    }
+
+    & .title {
+      font-size: $tiny-font-size;
+      margin-bottom: 4px;
+      line-height: 1.2;
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2;
+      overflow: hidden;
+
+      @media #{$sm} {
+        border: 0;
+        padding: 0;
+      }
+    }
+
+    & .meta {
+      font-size: 12px;
+      color: $gray-text;
+      margin: 0;
+      line-height: 1.2;
+
+      & .btn.btn-text-link {
+        color: $gray-text;
+        font: 400 12px var(--light);
+        text-decoration: underline;
+      }
+    }
+  }
+
+  & .exam-passed {
+    color: $gold;
+    text-transform: uppercase;
+    font-size: $mini-font-size;
+    font-family: var(--medium);
+    margin: -2px 0 6px 0;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+
+    & .circle {
+      width: 20px;
+      height: 20px;
+      margin: 0;
+      background-color: $gold;
+      @include gold-shimmer(10s);
+
+      & .fa {
+        border-radius: 50%;
+        color: #B1800B;
+        font-size: 11px;
+      }
+    }
+  }
+
+  .learn-more-card {
+    & .close {
+      top: 10px;
+      right: 20px;
+      position: absolute;
+      width: 19px;
+      height: 18px;
+      cursor: pointer;
+      z-index: 1001;
+      padding: 15px;
+      background: transparent url("~images/application/crosssign.webp") no-repeat scroll center center
+    }
+  }
+}
+
+
+.trial-banner-wrapper {
+  position: relative;
+
+  > .embedded-study-session {
+    border: 2px solid $green;
+  }
+
+  > .trial-tag {
+    position: absolute;
+    top: -11px;
+    right: 38px;
+    justify-content: center;
+    cursor: pointer;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+}
+
+.stats-boxes {
+  display: flex;
+  justify-content: flex-start;
+  align-items: stretch;
+
+  @media #{$sm} {
+    flex-direction: column;
+  }
+
+  .stats-box {
+    width: 31.9%;
+    background-color: #fff;
+    border: 1px solid $gray-border;
+    font-family: var(--regular);
+    text-align: center;
+    border-radius: 2px;
+    margin-right: 13px;
+
+    &:last-of-type {
+      margin-right: 0;
+    }
+
+    @media #{$sm} {
+      width: 100%;
+      border-bottom: none;
+      display: flex;
+      flex-direction: row;
+      margin-right: 0;
+
+      &:last-child {
+        border-bottom: 1px solid $gray-border;
+      }
+    }
+
+    & > .stats-box__number {
+      border-bottom: 1px solid $gray-border;
+      padding: 20px 0 15px;
+      font-size: 40px;
+      line-height: 40px;
+      color: $logo-blue;
+
+      @media #{$sm} {
+        border-bottom: 0;
+        border-right: 1px solid $gray-border;
+        width: 70px;
+        min-width: 70px;
+        font-size: 20px;
+        line-height: 20px;
+        padding: 20px 0 17px;
+      }
+    }
+
+    & > .stats-box__title {
+      color: $gray-text;
+      padding: 20px;
+      font-size: 13px;
+      line-height: normal;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: calc(100% - 76px);
+
+      @media #{$sm} {
+        text-align: left;
+        padding: 10px 20px;
+        height: auto;
+      }
+
+      @media #{$xs} {
+        padding: 10px 10px 10px 15px;
+      }
+    }
+  }
+}
+
+.embedded-study-session .milestone {
+  padding: 30px;
+  margin-bottom: 0;
+  border-top: 1px solid $gray-border;
+
+  @media #{$sm} {
+    padding: 20px;
+  }
+
+  & .btn {
+    margin-top: 20px;
+    margin-right: 0;
+  }
+
+  & img {
+    margin: 0 auto;
+  }
+}
+
+.demo-summary-cta {
+  text-align: center;
+  padding-top: 100px;
+  max-width: 500px;
+  margin: 0 auto;
+
+  @media #{$xs} {
+    padding-top: 30px;
+  }
+
+  & > .btn {
+    margin-bottom: 50px;
+  }
+}
+
+.embedded-study-session .demo-summary-cta {
+  padding: 30px;
+  max-width: 530px;
+
+  @media #{$sm} {
+    padding: 20px;
+  }
+
+  .headline {
+    @media #{$sm} {
+      font-size: 30px;
+      line-height: 40px;
+    }
+
+    @media #{$xs} {
+      font-size: 20px;
+      line-height: 30px;
+    }
+  }
+
+  .btn {
+    margin-bottom: 30px;
+  }
+
+  .demo-summary-cta__non-cta {
+    font-family: var(--regular);
+    font-size: 14px;
+    line-height: 20px;
+    margin-top: 15px;
+    text-decoration: underline;
+    display: block;
+    color: $gray-text;
+  }
+}
+
+// --- Learnable chip (TRL-10098) ---
+.learnable-chip {
+  display: flex;
+  align-items: center;
+  width: fit-content;
+  gap: 5px;
+  padding: 6px 12px;
+  border-radius: 100px;
+  border: 0;
+  background-color: $white;
+  color: $gray-text;
+  font-family: var(--regular);
+  font-size: 12px;
+  line-height: 12px;
+  cursor: pointer;
+  transition: color 0.15s ease;
+  margin-bottom: 6px;
+  text-align: left;
+  max-width: 320px;
+
+  &:hover:not(:disabled) {
+    box-shadow: 0 0 0 1px $gray-border inset;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $logo-blue;
+    outline-offset: 2px;
+  }
+
+  &__icon {
+    width: 11px;
+    height: 11px;
+    color: inherit;
+    fill: currentColor;
+    flex-shrink: 0;
+  }
+
+  &--excluded {
+    color: $gray-text-lightest;
+  }
+
+  &--disabled,
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.7;
+  }
+}
+
+// --- Progress stats (TRL-10098) ---
+.embedded-study-session .progress-stats {
+  border-top: 1px solid $gray-border;
+}
+
+.progress-stats {
+  display: flex;
+  gap: 8px;
+  align-items: stretch;
+  padding: 20px;
+  background-color: $white;
+
+  @media #{$sm} {
+    flex-direction: column;
+    gap: 8px;
+    padding: 16px;
+  }
+
+  &--full-mastery {
+    padding: 10px;
+  }
+
+  &__mastery {
+    position: relative;
+    flex: 0 0 220px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden; // clip the decorative StarBg SVG to the card
+    background-color: $white;
+    border-radius: 4px;
+    padding: 16px;
+
+    @media #{$sm} {
+      flex: 0 0 auto;
+      width: 100%;
+    }
+
+    // The doughnut's canvas is sized from its container, which has no intrinsic
+    // dimensions inside a flex column — give it the Figma-spec box (160×160).
+    .progress-donut-container {
+      position: relative;
+      width: 160px;
+      height: 160px;
+      align-self: center;
+    }
+
+    .progress-donut-ring {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      z-index: 1;
+
+      &__inner {
+        position: absolute;
+        inset: 22px;
+        border-radius: 50%;
+        background: white;
+      }
+    }
+
+    .progress-donut-center {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0;
+      pointer-events: none;
+
+      &--gold {
+        top: 46%;
+      }
+
+      &--with-badge {
+        top: 53%;
+      }
+    }
+
+    .progress-donut-badge {
+      position: absolute;
+      top: 40px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 3;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      background-color: rgba($green-darkened, 0.1);
+      color: $green-darkened;
+      font-family: var(--medium);
+      font-size: 10px;
+      line-height: 1;
+      padding: 3px 7px;
+      border-radius: 100px;
+      white-space: nowrap;
+
+      .fa {
+        font-size: 10px;
+        margin-bottom: 1px;
+      }
+
+      &--negative {
+        background-color: rgba($red-darkened, 0.1);
+        color: $red-darkened;
+      }
+    }
+
+    .progress-donut-cap {
+      font-size: 23px;
+      color: $gold;
+      margin-bottom: 2px;
+    }
+  }
+
+  &__details {
+    flex: 1 1 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 30px;
+    padding: 20px;
+    min-width: 0;
+    background-color: $white;
+    border-radius: 4px;
+  }
+
+  &__mastery-meta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  &__exam-ready-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background-color: $green;
+    color: $white;
+    font-family: var(--medium);
+    font-size: 10px;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    padding: 6px 12px;
+    border-radius: 100px;
+    white-space: nowrap;
+
+    .fa {
+      font-size: 10px;
+    }
+  }
+
+  &__exam-passed-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    background-color: rgba($gold, 0.15);
+    border-radius: 100px;
+    padding-right: 12px;
+    white-space: nowrap;
+
+    img {
+      display: block;
+      flex-shrink: 0;
+    }
+
+    &__text {
+      color: $gold;
+      font-family: var(--medium);
+      font-size: $mini-font-size;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+  }
+
+  &__concepts-group {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    width: 100%;
+  }
+
+  &__last-session {
+    margin: 0;
+    color: $gray-text-lightest;
+    font-family: var(--regular);
+    font-size: 12px;
+    line-height: 1.5;
+    white-space: nowrap;
+  }
+
+  &__exam-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+
+    .fa {
+      font-size: 12px;
+    }
+  }
+
+  &__boxes {
+    display: flex;
+    gap: 8px;
+    width: 100%;
+
+    @media #{$xs} {
+      flex-direction: column;
+    }
+  }
+
+  // Tighten and recolor the shared percentage-box styles within this context.
+  .percentage-box {
+    flex: 1 1 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    min-width: 0;
+
+    & .figure {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      font-size: 32px;
+      line-height: 1;
+      color: #3a4041; // Figma spec — sits between $gray-text and pure black
+      font-family: var(--regular);
+      white-space: nowrap;
+
+      & > .fa {
+        font-size: 18px;
+        margin: 0;
+        line-height: 1;
+      }
+
+      & .percentage {
+        margin-left: -4px; // close the flex gap against the number
+        font-family: var(--light);
+      }
+    }
+
+    & .label {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      min-height: 0;
+      font-family: var(--light);
+      font-size: 12px;
+      line-height: 1;
+      color: $gray-text;
+      text-align: center;
+    }
+
+    &--blue .figure > .fa {
+      color: $logo-blue;
+    }
+
+    &--green .figure > .fa {
+      color: $green-darkened;
+    }
+
+    &--red .figure > .fa {
+      color: $red;
+      transform: scaleY(-1);
+    }
+  }
+
+  & .badge {
+    gap: 3px;
+  }
+
+  & .badge--red {
+    font-size: 12px;
+    line-height: 12px;
+    font-family: var(--medium);
+  }
+
+  .progress-donut-percent {
+    font-size: 32px;
+    font-family: var(--medium);
+    color: $gray-text;
+    line-height: 1;
+    white-space: nowrap;
+
+    &--gold {
+      color: $gray-text;
+    }
+  }
+
+  .progress-donut-label {
+    font-family: var(--medium);
+    font-size: 10px;
+    line-height: 1;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color: $gray-text-light;
+    text-align: center;
+  }
+
+  .concepts-grid__count {
+    font-family: PlutoSansMedium, Helvetica, Arial, sans-serif;
+  }
+
+  .concepts-grid__cta {
+    font-size: 12px;
+    font-family: var(--regular);
+    color: $gray-text-light;
+    line-height: 1.5;
+    margin: 10px 0 0;
+
+    strong {
+      font-family: PlutoSansMedium, Helvetica, Arial, sans-serif;
+      color: $gray-text;
+    }
+  }
+}
+
+// --- Concepts grid (study session summary redesign) ---
+.concepts-grid {
+  width: 100%;
+
+  &__header {
+    display: flex;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+
+  &__count-group {
+    display: inline-flex;
+    align-items: baseline;
+    white-space: nowrap;
+  }
+
+  &__count {
+    font-family: PlutoSansMedium, Helvetica, Arial, sans-serif;
+    font-size: 24px;
+    line-height: 1.2;
+    color: $gray-text;
+  }
+
+  &__total {
+    font-family: var(--regular);
+    font-size: 18px;
+    line-height: 1.4;
+    color: $gray-text-lightest;
+  }
+
+  &__label {
+    font-family: var(--regular);
+    font-size: 16px;
+    line-height: 1.5;
+    color: $gray-text-light;
+  }
+
+  &__new-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    background-color: rgba($green-darkened, 0.1);
+    color: $green-darkened;
+    font-family: var(--medium);
+    font-size: 10px;
+    line-height: 1;
+    padding: 3px 7px;
+    border-radius: 100px;
+    white-space: nowrap;
+    margin-bottom: 5px;
+
+    .fa { font-size: 8px; }
+  }
+
+  &__dots {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  &__cta {
+    margin-top: 10px;
+    margin-bottom: 0;
+    font-size: 12px;
+    color: $gray-text-light;
+    font-family: var(--regular);
+    line-height: 1.5;
+  }
+
+  &__legend {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 30px;
+  }
+
+  &__legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 12px;
+    color: $gray-text-light;
+    font-family: var(--regular);
+
+    .concept-dot {
+      width: 8px;
+      height: 8px;
+    }
+  }
+}
+
+.concept-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  cursor: default;
+  flex-shrink: 0;
+
+  &--not_yet_seen { background-color: $gray-bg-dark; }
+  &--learning     { background-color: $logo-blue-light; }
+  &--mastering    { background-color: $logo-blue; }
+  &--mastery      { background-color: $gold; }
+}
+
+// --- Session changes box ---
+.session-changes-box {
+  width: 100%;
+  background-color: $logo-blue-bg;
+  border-radius: 8px;
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+  &__title {
+    font-family: var(--medium);
+    font-size: 12px;
+    line-height: 1.5;
+    color: #3a5062;
+  }
+
+  &__rows {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  &__row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    line-height: 1.5;
+    color: $gray-text;
+    font-family: var(--regular);
+  }
+
+  &__count {
+    font-family: var(--regular);
+    font-size: 16px;
+    line-height: 1.2;
+    color: #3a5062;
+    min-width: 32px;
+    text-align: center;
+    flex-shrink: 0;
+  }
+
+  &__dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+
+    &--not_yet_seen { background-color: $gray-bg-dark; }
+    &--learning     { background-color: $logo-blue-light; }
+    &--mastering    { background-color: $logo-blue; }
+    &--mastery      { background-color: $gold; }
+  }
+}

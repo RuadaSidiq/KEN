@@ -1,0 +1,910 @@
+@use "../variables" as *;
+
+//
+// Modals
+// --------------------------------------------------
+
+// Background
+.modal-backdrop {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 990;
+  background-color: rgba(34, 34, 34, 0.9);
+  // Fade for backdrop
+  &.fade {
+    background-color: rgba(34, 34, 34, 0);
+  }
+
+  &.fade.in {
+    transition: background-color 0.2s ease-in 0s;
+    background-color: rgba(34, 34, 34, 0.9);
+  }
+
+  &.fade.closing {
+    background-color: rgba(34, 34, 34, 0);
+  }
+}
+
+// Base modal
+.modal {
+  top: 25%;
+  transform: translateY(-25%);
+  width: 100%;
+  position: absolute;
+  left: 50%;
+  z-index: 1000;
+  max-width: 390px;
+  margin-left: -195px;
+  background-color: #FFF;
+  border-radius: 4px;
+  padding: 30px 30px 0 30px;
+  outline: none;
+  overflow-y: auto;
+  max-height: 800px;
+  max-height: 90vh;
+
+  &.fade {
+    transition: opacity .3s linear, top .3s ease-out;
+    top: -25%;
+  }
+  &.fade.in {
+    top: 25%;
+  }
+  &.fade.closing {
+    top: -25%;
+    opacity: 0;
+  }
+
+  @media #{$xs} {
+    left: 0;
+    right: 0;
+    max-width: 98%;
+    margin: 0 auto;
+    padding: 15px 15px 0;
+  }
+
+  .message {
+    margin-top: 30px;
+  }
+
+  h3.small {
+    font-family: var(--light);
+    font-size: 18px;
+  }
+
+  &.modal-small {
+    max-width: 470px;
+    width: 100%;
+    margin-left: -235px;
+  }
+
+  &.modal-medium {
+    max-width: 520px;
+    width: 100%;
+    margin-left: -260px;
+  }
+
+  &.modal-wide {
+    max-width: 610px;
+    width: 100%;
+    margin-left: -305px;
+  }
+
+  &.modal-large {
+    max-width: 700px;
+    width: 100%;
+    margin-left: -350px;
+  }
+
+  &.modal-small,
+  &.modal-medium,
+  &.modal-large,
+  &.modal-wide {
+    @media #{$sm} {
+      left: 0;
+      right: 0;
+      max-width: 98%;
+      margin: 0 auto;
+      padding: 15px 15px 0;
+    }
+  }
+
+  &.modal-gray {
+    padding: 0;
+
+    @media #{$md} {
+      &.fade.in {
+        padding: 0;
+        max-width: 98%;
+      }
+    }
+
+    .modal-header {
+      background: #ffffff;
+      color: $logo-blue;
+      margin: 0;
+      font-family: var(--regular);
+      font-size: 16px;
+      height: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border: none;
+
+      h3 {
+        margin: 0 0 0 30px;
+        color: $logo-blue;
+        font-size: 14px;
+        line-height: 14px;
+        display: inline-block;
+        font-family: var(--regular);
+      }
+
+      .close {
+        display: flex;
+        float: none;
+        margin-right: 25px;
+        margin-top: 0;
+      }
+    }
+
+    .modal-body {
+      position: relative;
+      overflow-y: auto;
+      max-height: 400px;
+      padding: 30px;
+      background-color: $gray-bg;
+    }
+  }
+}
+
+.modal-header {
+  border-bottom: 1px solid $gray-border;
+
+  h3 {
+    line-height: 30px;
+    margin-top: -5px;
+  }
+
+  .close {
+    margin-top: -2px;
+    margin-left: 5px;
+    float: right;
+    width: 19px;
+    height: 18px;
+    cursor: pointer;
+    z-index: 1001;
+    padding: 15px;
+    border: 0;
+    background: transparent url("~images/application/crosssign.webp") no-repeat scroll center center
+  }
+
+}
+
+// Body (where all modal content resides)
+.modal-body {
+  position: relative;
+
+  & > p {
+    margin-bottom: 15px;
+    font-size: 14px;
+    font-family: var(--regular);
+
+    &:first-child {
+      margin-top: 30px;
+    }
+  }
+
+  & .btn:not(.btn-block) {
+    display: inline-flex;
+  }
+
+  & .circle-group {
+    & > .text-left {
+      width: 50%;
+      float: left;
+      margin-bottom: 35px;
+      @media #{$xs} {
+        display: none;
+      }
+    }
+
+    & > .icons-right {
+      width: 50%;
+      float: right;
+      text-align: right;
+      margin-bottom: 35px;
+      @media #{$xs} {
+        width: 100%;
+        text-align: left;
+      }
+    }
+  }
+}
+
+
+.terminology-modal {
+  padding-bottom: 15px;
+
+  @media #{$xs} {
+    padding-bottom: 0;
+  }
+}
+
+.modal-footer {
+  padding-top: 30px;
+  border-top: 1px solid $gray-border;
+  padding-bottom: 30px;
+
+  & > p {
+    margin-bottom: 15px;
+    font-size: 14px;
+    font-family: var(--regular);
+  }
+}
+
+.fade {
+  opacity: 0;
+  transition: opacity .15s linear;
+  &.in {
+    opacity: 1;
+  }
+}
+
+.modal-options {
+  display: flex;
+  margin: 30px 0;
+  justify-content: flex-end;
+
+  .modal-options__option.modal-options__option {
+    margin: 0 0 0 5px;
+
+    @media #{$sm} {
+      width: 100%;
+      display: block;
+      margin: 5px 0 0 0;
+    }
+  }
+
+  @media #{$sm} {
+    margin: 10px 0 30px;
+    display: block;
+  }
+}
+
+// Cookie Consent Modal
+.cookie-consent-modal {
+  text-align: center;
+  padding: 10px 0 20px;
+
+  &__icon {
+    margin-bottom: 20px;
+  }
+
+  &__text {
+    font-size: $small-font-size;
+    line-height: 1.5;
+    color: $gray-text;
+    margin-bottom: 20px;
+    font-family: var(--regular);
+  }
+
+  &__actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .btn {
+    margin: 0;
+  }
+}
+
+// AB test - Trial ending modal
+
+#trial_ending_modal {
+  position: relative;
+  overflow: hidden;
+  color: $gray-text;
+  padding: 40px 40px 0;
+
+  @media #{$md} {
+    padding: 20px 20px 0;
+  }
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: url("~images/ab_test-head-with-staring-eye.png");
+    background-repeat: no-repeat;
+    background-position: right -260px top -30px;
+    background-size: auto 630px;
+    opacity: 0.8;
+    z-index: -1;
+
+    @media #{$sm} {
+      background-position: right -280px top -20px;
+    }
+
+    @media #{$xs} {
+      display: none;
+    }
+  }
+
+  & .modal-header,
+  & .modal-body,
+  & .modal-footer {
+    position: relative;
+    z-index: 1;
+  }
+
+  & .modal-header {
+    border-bottom: none;
+  }
+
+  & .premium-badge {
+    background-color: $light-blue;
+    color: $logo-blue;
+    display: inline-flex;
+    align-items: center;
+    border-radius: 2px;
+    overflow: hidden;
+    margin-bottom: 30px;
+
+    & .logo {
+      & > svg {
+        display: block;
+        height: 100%;
+        aspect-ratio: 1;
+
+        & rect {
+          fill: $logo-blue;
+        }
+
+        & path {
+          fill: $white;
+        }
+      }
+    }
+
+    & .text {
+      line-height: 1;
+      padding: 5px 8px;
+      font-size: $small-font-size;
+    }
+  }
+
+  & .modal-body {
+    max-width: 70%;
+
+    @media #{$md} {
+      max-width: 100%;
+    }
+
+    & .title {
+      font-size: $lead-font-size;
+      font-family: var(--light);
+
+      & .time {
+        color: $red-darkened;
+        font-size: $headlines-font-size;
+        font-family: var(--light);
+        margin-bottom: 30px;
+        font-variant-numeric: tabular-nums;
+      }
+    }
+
+    & .description {
+      font-size: $tiny-font-size;
+      font-family: var(--regular);
+      text-wrap: pretty;
+    }
+
+    & ul {
+      display: inline-block;
+      text-align: left;
+      margin: 15px auto 0;
+      list-style: none;
+    }
+
+    & li {
+      display: flex;
+      align-items: center;
+
+      + li {
+        margin-top: 10px;
+      }
+
+      .circle {
+        margin-right: 5px;
+      }
+
+      @media #{$sm} {
+        font-size: $tiny-font-size;
+      }
+    }
+  }
+
+  & .modal-footer {
+    border-top: none;
+    text-align: center;
+    padding-bottom: 10px;
+
+    & .cta-box {
+      background-color: $light-blue;
+      padding: 20px 40px;
+      display: flex;
+      flex-direction: column;
+      text-align: center;
+      gap: 15px;
+      border: 2px solid $white;
+
+      @media #{$sm} {
+        padding: 15px;
+      }
+
+      &__text {
+        flex: 1;
+        font-size: $tiny-font-size;
+        text-wrap: pretty;
+      }
+
+      .btn {
+        flex-shrink: 0;
+        white-space: nowrap;
+        margin: 0;
+      }
+    }
+
+    & .btn--link-grey {
+      text-transform: none;
+      font-family: var(--regular);
+    }
+  }
+}
+
+// Payment warning modal (shown when a subscription payment is past_due)
+
+#subscription_payment_warning_modal {
+  padding: 40px 20px 30px;
+  text-align: center;
+
+  @media #{$md} {
+    padding: 30px 15px 20px;
+  }
+
+  .modal-header {
+    border-bottom: none;
+
+    .close {
+      // The base .close sizes (19px + 15px padding) collapse under
+      // border-box; give it explicit geometry so the icon center sits
+      // 28px from the corner as in the design.
+      position: absolute;
+      top: 4px;
+      right: 4px;
+      width: 48px;
+      height: 48px;
+      margin: 0;
+    }
+  }
+
+  .modal-body {
+    & > .badge {
+      gap: 4px;
+      // The font's tall ascent/short descent make centered text sit
+      // optically high in the pill; bias the padding to re-center it.
+      padding-top: 5px;
+      padding-bottom: 3px;
+
+      // The sprite icon is a plain box flexbox centers geometrically,
+      // which floats it above the text; seat it on the text baseline,
+      // then nudge it down to compensate for the sprite's internal
+      // bottom padding so its drawn triangle centers on the pill.
+      svg.fa {
+        align-self: baseline;
+        position: relative;
+        top: 1px;
+      }
+    }
+
+    & > h3 {
+      color: $logo-blue;
+      font-family: var(--light);
+      font-size: $lead-font-size;
+      line-height: 1.5;
+      margin: 4px 0 15px;
+    }
+
+    & > p {
+      color: $gray-text;
+      font-family: var(--light);
+      font-size: $small-font-size;
+      line-height: 1.5;
+
+      &.payment-warning__action {
+        font-family: var(--medium);
+      }
+
+      &.text-xs {
+        font-size: $mini-font-size;
+        margin: 15px 0 0;
+      }
+    }
+
+    & > .btn {
+      margin: 5px 0 0;
+    }
+  }
+
+  .payment-warning__cancel-wrap {
+    margin: 15px 0 0;
+
+    form {
+      margin: 0;
+    }
+  }
+
+  // A button_to button styled as an inline text link.
+  .payment-warning__cancel {
+    background: none;
+    border: 0;
+    padding: 0;
+    font-family: var(--light);
+    font-size: $mini-font-size;
+    line-height: 1.5;
+    color: $gray-text-light;
+    text-decoration: underline;
+    cursor: pointer;
+
+    &:hover {
+      color: $gray-text;
+    }
+  }
+}
+
+// Trial bounce modal
+
+#trial_bounce_modal {
+  color: $gray-text;
+  padding: 40px 40px 0;
+
+  @media #{$sm} {
+    padding: 20px 20px 0;
+  }
+
+  & .modal-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    border: 0;
+
+    & .title {
+      font-size: $headlines-font-size;
+      font-family: var(--light);
+      line-height: 1.3;
+      color: $red-darkened;
+      text-wrap: balance;
+
+      @media #{$sm} {
+        font-size: 28px;
+        margin-bottom: 10px;
+      }
+    }
+
+    & .fa {
+      font-size: 40px;
+      margin-bottom: 10px;
+      color: $red-darkened;
+
+      @media #{$sm} {
+        font-size: 30px;
+      }
+    }
+  }
+
+  & ul {
+    display: inline-block;
+    text-align: left;
+    margin: 20px auto 0;
+    list-style: none;
+
+    @media #{$sm} {
+      margin-top: 10px;
+    }
+  }
+
+  & li {
+    display: flex;
+    align-items: center;
+
+    & + li {
+      margin-top: 10px;
+    }
+
+    & .circle {
+      margin-right: 5px;
+    }
+
+    @media #{$sm} {
+      font-size: $tiny-font-size;
+    }
+  }
+
+  & .modal-footer {
+    padding: 40px 0;
+    border: 0;
+
+    @media #{$sm} {
+      padding: 30px 0 20px;
+    }
+
+    & .btn {
+      width: 350px;
+      max-width: 100%;
+      margin: 0 auto;
+    }
+  }
+
+  & .counter {
+    height: 80px;
+    font-size: 52px;
+
+    @media #{$sm} {
+      height: 50px;
+      font-size: 40px;
+    }
+  }
+
+  & .counter.counter__digit {
+    color: $red-darkened;
+    width: 80px;
+
+    @media #{$sm} {
+      width: 50px;
+    }
+  }
+
+  & .trial-clock .trial-clock__counter > .counter__delimiter {
+    font-size: $headlines-font-size;
+  }
+}
+
+// AB test - Free hour of Premium for users who skipped the paywall
+
+// sized like the gated signup paywall modal
+#free_hour_modal {
+  max-width: 900px;
+  margin-left: -450px;
+  padding: 50px;
+  border-radius: 10px;
+  text-align: center;
+  color: $gray-text;
+  background: linear-gradient(180deg, $logo-blue-bg 0, $white 260px);
+
+  @media screen and (max-width: 919px) {
+    left: 0;
+    right: 0;
+    max-width: 98%;
+    margin: 0 auto;
+  }
+
+  @media #{$sm} {
+    padding: 30px 20px;
+  }
+
+  .modal-body {
+    padding: 0;
+  }
+
+  .free-hour-modal__intro {
+    margin: 0;
+    font-size: $lead-font-size;
+    line-height: 1.3;
+    font-family: var(--light);
+    color: $dark-bg-blue;
+
+    @media #{$xs} {
+      font-size: $standard-font-size;
+    }
+  }
+
+  .free-hour-modal__title {
+    margin: 2px 0 0;
+    line-height: 1.2;
+  }
+
+  .free-hour-modal__description {
+    margin: 16px 0 0;
+    font-size: $standard-font-size;
+    line-height: 1.35;
+    font-family: var(--light);
+
+    strong {
+      font-family: var(--medium);
+    }
+
+    @media #{$xs} {
+      font-size: $small-font-size;
+    }
+  }
+
+  // the paywall's cards, smaller where the modal gets narrow
+  .free-hour-modal__cards {
+    margin-top: 30px;
+
+    .gated-signup-trial-benefits__cards {
+      margin: 0;
+
+      @media #{$sm} {
+        --spread: 134px;
+        --scale: 0.62;
+      }
+
+      @media #{$xs} {
+        --spread: 100px;
+        --scale: 0.46;
+      }
+    }
+  }
+
+  .free-hour-modal__timer {
+    margin-top: 16px;
+  }
+
+  .free-hour-modal__timer-label {
+    font-size: $standard-font-size;
+    line-height: 1.3;
+    font-family: var(--light);
+  }
+
+  .free-hour-modal__clock {
+    margin-top: 4px;
+    font-size: 56px;
+    line-height: 1.1;
+    font-family: var(--light);
+    color: $logo-blue;
+    font-variant-numeric: tabular-nums;
+
+    @media #{$xs} {
+      font-size: 42px;
+    }
+  }
+
+  .btn {
+    margin-top: 24px;
+  }
+
+  // Shorter windows: the base modal scrolls past 90vh, so scale down
+  // instead of showing a scrollbar
+  @media screen and (min-width: 764px) and (max-height: 860px) {
+    padding: 36px 50px;
+
+    .free-hour-modal__cards {
+      margin-top: 20px;
+
+      .gated-signup-trial-benefits__cards {
+        --spread: 180px;
+        --scale: 0.82;
+      }
+    }
+
+    .free-hour-modal__timer {
+      margin-top: 10px;
+    }
+
+    .free-hour-modal__clock {
+      font-size: 44px;
+    }
+
+    .btn {
+      margin-top: 18px;
+    }
+  }
+
+  @media screen and (min-width: 764px) and (max-height: 720px) {
+    padding: 28px 50px;
+
+    .free-hour-modal__intro {
+      font-size: $standard-font-size;
+    }
+
+    .gated-signup-trial-plan-selector__title-gradient {
+      font-size: 36px;
+    }
+
+    .free-hour-modal__cards .gated-signup-trial-benefits__cards {
+      --spread: 150px;
+      --scale: 0.66;
+    }
+
+    .free-hour-modal__clock {
+      font-size: 36px;
+    }
+
+    .btn {
+      height: 48px;
+    }
+  }
+
+  @media screen and (min-width: 764px) and (max-height: 620px) {
+    padding: 20px 50px;
+
+    .free-hour-modal__description,
+    .free-hour-modal__timer-label {
+      font-size: $small-font-size;
+    }
+
+    .gated-signup-trial-plan-selector__title-gradient {
+      font-size: 30px;
+    }
+
+    .free-hour-modal__cards .gated-signup-trial-benefits__cards {
+      --spread: 125px;
+      --scale: 0.55;
+    }
+
+    .free-hour-modal__clock {
+      font-size: 30px;
+    }
+
+    .btn {
+      height: 44px;
+      margin-top: 12px;
+    }
+  }
+
+  // phones: same idea, the content has to fit 90vh
+  @media #{$sm} {
+    .free-hour-modal__description {
+      margin-top: 10px;
+    }
+
+    .free-hour-modal__cards {
+      margin-top: 18px;
+    }
+
+    .free-hour-modal__timer {
+      margin-top: 8px;
+    }
+
+    .free-hour-modal__clock {
+      font-size: 34px;
+    }
+
+    .btn {
+      height: 48px;
+      margin-top: 16px;
+    }
+  }
+
+  @media screen and (max-width: 763px) and (max-height: 700px) {
+    padding: 20px 16px;
+
+    .free-hour-modal__intro {
+      font-size: $small-font-size;
+    }
+
+    .gated-signup-trial-plan-selector__title-gradient {
+      font-size: 28px;
+    }
+
+    .free-hour-modal__description {
+      font-size: $tiny-font-size;
+    }
+
+    .free-hour-modal__cards .gated-signup-trial-benefits__cards {
+      --spread: 96px;
+      --scale: 0.44;
+    }
+
+    .free-hour-modal__clock {
+      font-size: 30px;
+    }
+  }
+}

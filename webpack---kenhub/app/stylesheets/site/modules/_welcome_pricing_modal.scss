@@ -1,0 +1,148 @@
+@use "../variables" as *;
+
+#welcome_pricing_modal {
+  &.modal {
+    max-width: 1000px;
+    width: 100%;
+    margin-left: -500px;
+    padding: 50px 50px 30px;
+    background: linear-gradient(to bottom, #e5f4ff 0%, #ffffff 100%);
+
+    @media #{$md} {
+      left: 0;
+      right: 0;
+      max-width: 98%;
+      margin: 0 auto;
+      padding: 30px 0 20px 0;
+    }
+
+    @media #{$sm} {
+      padding: 30px 0 20px 0;
+    }
+  }
+
+  .modal-header {
+    border-bottom: 0;
+    padding: 0;
+    margin-bottom: 40px;
+    text-align: center;
+
+    & .close {
+      position: absolute;
+      top: 30px;
+      right: 40px;
+
+      @media #{$md} {
+        top: 25px;
+        right: 25px;
+      }
+
+      @media #{$xs} {
+        top: 15px;
+        right: 15px;
+      }
+    }
+
+  }
+
+  .modal-body {
+    padding: 0;
+    margin-bottom: 30px;
+  }
+
+  .welcome-pricing-modal__logo-row {
+    display: inline-flex;
+    align-items: center;
+    gap: 0;
+  }
+
+  .welcome-pricing-modal__logo {
+    display: inline-flex;
+    width: 25px;
+    height: 25px;
+
+    svg {
+      width: 100%;
+      height: 100%;
+    }
+  }
+
+  .welcome-pricing-modal__premium-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: $white;
+    color: #09f;
+    font-family: var(--regular);
+    font-size: 16px;
+    line-height: 1;
+    height: 25px;
+    padding: 0 8px;
+    border-radius: 0 2px 2px 0;
+  }
+
+  .welcome-pricing-modal__headline {
+    margin: 0 0 18px;
+    font-family: var(--light);
+    font-size: 36px;
+    line-height: 1.2;
+    color: #495354;
+    text-align: center;
+
+    @media #{$md} {
+      padding: 0 $main-padding-md;
+    }
+
+    @media #{$xs} {
+      font-size: 26px;
+      padding: 0 $main-padding-xs;
+    }
+  }
+
+  .welcome-pricing-modal__headline-brand {
+    color: #09f;
+  }
+
+  .welcome-pricing-modal__subtitle {
+    margin: 0 0 18px;
+    font-family: var(--light);
+    font-size: 18px;
+    line-height: 1.35;
+    color: #495354;
+    text-align: center;
+
+    @media #{$md} {
+      padding: 0 $main-padding-md;
+    }
+
+    @media #{$xs} {
+      padding: 0 $main-padding-xs;
+    }
+  }
+
+  .welcome-pricing-modal__dismiss-note {
+    margin: 30px 0 0;
+    font-size: 12px;
+    line-height: 1.35;
+    color: #495354;
+    text-align: center;
+
+    & > br {
+      display: none;
+
+      @media #{$xs} {
+        display: block;
+      }
+    }
+  }
+
+  .welcome-pricing-modal__footer-link {
+    color: inherit;
+    text-decoration: underline;
+
+    &:hover,
+    &:focus {
+      text-decoration: none;
+    }
+  }
+}

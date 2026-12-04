@@ -1,0 +1,21 @@
+{
+  "name": "Kenhub",
+  "short_name": "Kenhub",
+  "icons": [
+    {
+      "src": "/kenhub-192x192.png",
+      "type": "image/png",
+      "sizes": "192x192",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/kenhub-512x512.png",
+      "type": "image/png",
+      "sizes": "512x512",
+      "purpose": "any maskable"
+    }
+  ],
+  "background_color": "#3A5062",
+  "display": "standalone",
+  "theme_color": "#0099FF"
+}

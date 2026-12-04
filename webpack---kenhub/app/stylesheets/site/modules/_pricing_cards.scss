@@ -1,0 +1,227 @@
+@use "../variables" as *;
+
+// ---------------------------------------------------------------------------
+// PRICING CARDS
+// ---------------------------------------------------------------------------
+
+.pricing-cards {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  max-width: 940px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 3;
+
+  @media #{$md} {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 0 $main-padding-md;
+  }
+
+  @media #{$xs} {
+    padding: 0 $main-padding-xs;
+  }
+}
+
+.pricing-card {
+  flex: 1;
+  background-color: $white;
+  border: 1px solid $gray-border;
+  border-radius: 4px;
+  padding: 25px;
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+  position: relative;
+
+  @media #{$md} {
+    padding: 20px;
+  }
+
+  &--featured {
+    background-color: $logo-blue-bg;
+    border: 2px solid $logo-blue;
+    padding: 40px 32px;
+
+    @media #{$md} {
+      padding: 20px;
+      order: -1;
+    }
+  }
+
+  // Muted variant used on the subscription page when the primary CTA is
+  // the first-month offer above the cards. The cards remain visible but
+  // step back visually: the lifetime card drops its featured highlight
+  // and the primary button switches to an outline treatment.
+  &--muted {
+    background-color: $white;
+    border: 1px solid $gray-border;
+    padding: 25px;
+
+    @media #{$md} {
+      padding: 20px;
+    }
+
+    .btn-primary {
+      background-color: transparent;
+      color: $logo-blue;
+      border: 1px solid $logo-blue;
+    }
+  }
+
+  & .badge.badge--small {
+    font-family: var(--regular);
+    font-size: $mini-font-size;
+    white-space: nowrap;
+  }
+}
+
+.pricing-card__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  .badge--no-uppercase {
+    padding-top: 5px;
+    padding-bottom: 3px;
+  }
+}
+
+.pricing-card__title {
+  font-family: var(--medium);
+  font-size: $lead-font-size;
+  line-height: 1.35;
+  color: $gray-text;
+  margin: 0;
+}
+
+.pricing-card__subtitle {
+  font-family: var(--regular);
+  font-size: $tiny-font-size;
+  line-height: 1.35;
+  color: $gray-text-light;
+  margin: -20px 0 0;
+}
+
+.pricing-card__price {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.pricing-card__price-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  align-items: flex-start;
+}
+
+.pricing-card__price-strike {
+  font-family: var(--regular);
+  font-size: $lead-font-size;
+  line-height: 1;
+  color: $gray-text-light;
+  text-decoration: line-through;
+  padding-top: 10px;
+}
+
+.pricing-card__price-current {
+  display: flex;
+  align-items: baseline;
+  flex: 1;
+}
+
+.pricing-card__price-amount {
+  font-family: var(--medium);
+  font-size: 40px;
+  line-height: 1;
+  color: $gray-text;
+  white-space: nowrap;
+
+  .currency-minor,
+  .currency-minor ~ .currency-symbol {
+    font-size: $standard-font-size;
+    line-height: 1;
+  }
+}
+
+.pricing-card__price-row--discount .pricing-card__price-strike ~ .pricing-card__price-current .pricing-card__price-amount {
+  color: $red-darkened;
+}
+
+.pricing-card__price-period {
+  padding-top: 0;
+
+  & span {
+    font-family: var(--light);
+    font-size: $standard-font-size;
+    line-height: 1;
+    color: $gray-text;
+  }
+
+  & .cents {
+    font-family: var(--medium);
+  }
+}
+
+.pricing-card__price-breakdown {
+  font-family: var(--light);
+  font-size: $mini-font-size;
+  line-height: 1;
+  color: $gray-text-light;
+  margin: 0;
+}
+
+.pricing-card__guarantee {
+  display: flex;
+  justify-content: center;
+}
+
+.pricing-card__best-value {
+  position: absolute;
+  top: -17px;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+
+  & .badge {
+    gap: 5px;
+
+    .fa {
+      transform: translateY(-1px);
+    }
+  }
+}
+
+.pricing-card .btn {
+  margin-right: 0;
+  width: 100%;
+}
+
+// ---------------------------------------------------------------------------
+// MONEY-BACK GUARANTEE PILL (shared)
+// ---------------------------------------------------------------------------
+
+.guarantee-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background-color: $logo-blue-bg;
+  border: 1px solid $logo-blue;
+  border-radius: 100px;
+  padding: 6px 15px;
+  min-height: 30px;
+  color: $logo-blue;
+  font-family: var(--regular);
+  font-size: $mini-font-size;
+  line-height: 14px;
+  text-align: center;
+  white-space: nowrap;
+
+  & .fa {
+    transform: translateY(-1px);
+  }
+}
+

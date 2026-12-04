@@ -1,0 +1,81 @@
+@use "../variables" as *;
+
+.inline-quiz {
+  footer {
+    margin: 0;
+  }
+
+  .l-hero--max {
+    display: flex;
+    align-items: center;
+
+    > .l-container {
+      width: 100%;
+      padding: 0;
+    }
+  }
+
+  #initial_screen {
+    text-align: center;
+    padding: 0 15px;
+
+    h1 {
+      font-size: $headlines-font-size;
+      line-height: 1.5;
+      text-wrap: pretty;
+
+      @media #{$xs} {
+        font-size: $lead-font-size;
+      }
+    }
+  }
+
+  .quiz-options {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+
+    @media #{$xs} {
+      flex-direction: column;
+      justify-content: flex-start;
+      align-items: stretch;
+      gap: 8px;
+    }
+
+    .btn-primary {
+      min-width: 200px;
+      min-height: 120px;
+      font-size: $standard-font-size;
+      text-transform: none;
+      font-family: var(--regular);
+      flex-direction: column;
+      gap: 12px;
+      margin: 0;
+
+      @media #{$sm} {
+        min-width: unset;
+        min-height: unset;
+        height: auto;
+        padding: 30px;
+        gap: 8px;
+      }
+    }
+  }
+
+
+  .btn-icon {
+    font-size: $lead-font-size;
+  }
+
+  .sample-quiz {
+    .topbar {
+      background-color: $darker-bg-blue;
+      font-size: $small-font-size;
+      padding: 20px;
+    }
+
+    .question-counter {
+      background-color: $dark-bg-blue;
+    }
+  }
+}

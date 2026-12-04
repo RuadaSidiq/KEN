@@ -1,0 +1,79 @@
+@use "../variables" as *;
+
+.success-story-cards__caption {
+  text-align: center;
+}
+
+.success-story-cards {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  max-width: 100%;
+
+  @media #{$md} {
+    flex-direction: column;
+  }
+
+  & .success-story-card {
+    background-color: #ffffff;
+    border: 1px solid rgb(234, 234, 234);
+    border-radius: 2px;
+    min-height: 150px;
+    font-family: var(--light);
+    margin-bottom: 20px;
+    padding: 20px;
+    display: block;
+    margin-right: 20px;
+    width: 450px;
+    min-width: 290px;
+    display: flex;
+    align-items: center;
+
+    @media #{$md} {
+      min-height: 121px;
+      margin-right: 0;
+      width: 100%;
+    }
+
+    &:hover {
+      background-color: $gray-bg-light;
+    }
+
+    & > .student-card__img {
+      & > img {
+        width: 75px;
+        height: 75px;
+      }
+      margin-right: 20px;
+    }
+
+    & > .student-card__info {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      overflow: hidden;
+
+      & p.student-name {
+        color: $logo-blue;
+        font-size: 16px;
+        line-height: 24px;
+        margin-bottom: 0;
+      }
+
+      & p.student-details {
+        color: $gray-text;
+        font-size: 14px;
+        line-height: 24px;
+        margin-bottom: 0;
+      }
+
+      & p.read-more {
+        color: $gray-text;
+        text-decoration: underline;
+        font-size: 14px;
+        line-height: 24px;
+        margin-bottom: 0;
+      }
+    }
+  }
+}

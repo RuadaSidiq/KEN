@@ -1,0 +1,297 @@
+@use "../variables" as *;
+
+.success-stories {
+
+  @media #{$md} {
+    margin-top: 40px;
+  }
+
+  & .headline {
+    font-family: var(--light);
+    font-size: 36px;
+    line-height: 48px;
+    text-align: center;
+
+    @media #{$xs} {
+      font-size: 24px;
+      line-height: 30px;
+    }
+  }
+
+  & .headline__subtitle {
+    font-family: var(--light);
+    font-size: 18px;
+    line-height: 30px;
+    text-align: center;
+  }
+
+  & section.success-stories__welcome {
+    padding: 92px 0;
+    font-family: var(--light);
+    color: $gray-text;
+    text-align: center;
+
+    @media #{$sm} {
+      padding: 60px 0;
+    }
+
+    @media #{$xs} {
+      padding: 0 0 50px;
+    }
+
+    & > .headline {
+      font-size: 54px;
+      line-height: 62px;
+      margin-bottom: 40px;
+
+      @media #{$sm} {
+        font-size: 38px;
+        line-height: 46px;
+        margin-bottom: 54px;
+      }
+
+      @media #{$xs} {
+        font-size: 28px;
+        line-height: 34px;
+        margin-bottom: 40px;
+        padding-top: 60px;
+      }
+    }
+
+    & > .headline__subtitle {
+      margin-bottom: 62px;
+
+      @media #{$sm} {
+        margin-bottom: 32px;
+      }
+
+      & > p {
+        margin-bottom: 0;
+      }
+
+      & > ul {
+        color: $gray-text;
+        line-height: 30px;
+      }
+    }
+
+    & > a {
+      text-align: center;
+    }
+
+    & > .success-stories__registered-users {
+      display: flex;
+      justify-content: center;
+
+      & > .success-stories__counters {
+        display: flex;
+        margin-bottom: 46px;
+        text-align: center;
+
+        @media #{$xs} {
+          margin-bottom: 18px;
+        }
+      }
+    }
+
+    & .counters-caption {
+      margin-bottom: 0;
+    }
+
+    & .show-success-stories {
+      text-align: center;
+    }
+  }
+
+  & section.success-stories__get-inspired {
+    padding: 92px 0 80px 0;
+
+    @media #{$sm} {
+      padding: 72px 0 60px 0;
+    }
+
+    @media #{$xs} {
+      padding: 32px 0 20px 0;
+    }
+
+    & > .headline {
+      margin-bottom: 81px;
+      text-wrap: pretty;
+
+      @media #{$sm} {
+        margin-bottom: 41px;
+      }
+    }
+
+    & > .get-inspired__slider {
+      margin-bottom: 87px;
+      display: flex;
+
+      @media #{$sm} {
+        margin-bottom: 44px;
+        height: auto;
+        width: 100%;
+        flex-direction: column;
+      }
+
+      & > .get-inspired__img {
+        width: 50%;
+        height: auto;
+        background-image: url("~images/success_stories/slider_image.jpg");
+        background-repeat: no-repeat;
+        background-position: right top;
+
+        @media #{$sm} {
+          display: none;
+        }
+      }
+
+      & > .get-inspired__content {
+        display: flex;
+        align-items: center;
+        min-height: 290px;
+        padding: 0 85px;
+        background-color: $dark-bg-blue;
+        width: 50%;
+        height: 100%;
+        text-align: center;
+
+        @media #{$sm} {
+          justify-content: center;
+          width: 100%;
+          padding: 0 20px;
+          background-image: linear-gradient(
+                              -45deg, rgba(45, 51, 57, 0.5) 0%,
+                              rgba(45, 51, 57, 0.7) 59%,
+                              rgba(45, 51, 57, 0.9) 100%
+                            ), url("~images/success_stories/slider_image.jpg");
+          background-size: cover;
+          background-position: right 0;
+        }
+
+        & p {
+          color: white;
+          font-family: var(--light);
+          font-size: 18px;
+          line-height: 34px;
+        }
+
+        & p.quote {
+          font-family: var(--light);
+          font-size: 18px;
+          line-height: 34px;
+          margin-bottom: 35px;
+        }
+
+        & p.author {
+          font-family: var(--light);
+          font-size: 14px;
+          line-height: 24px;
+          margin-bottom: 0;
+        }
+      }
+    }
+  }
+
+  & section.success-stories__global-users {
+    padding: 92px 0 92px 0;
+
+    @media #{$sm} {
+      padding: 72px 0 60px 0;
+    }
+
+    @media #{$xs} {
+      padding: 32px 0 20px 0;
+    }
+
+    & > .headline {
+      margin-bottom: 42px;
+    }
+
+    & > .headline__subtitle {
+      margin-bottom: 82px;
+    }
+
+    & > .global-users__map {
+      display: block;
+      margin-bottom: 83px;
+
+      @media #{$xs} {
+        margin-bottom: 0;
+      }
+
+      & > img {
+        width: 100%;
+      }
+    }
+
+    & > .global-users__continent-counters {
+      display: flex;
+      justify-content: space-around;
+
+      @media #{$xs} {
+        display: none;
+      }
+
+      & > .global-users__continent-counter {
+        font-size: 18px;
+        line-height: 28px;
+        text-align: center;
+
+        & > .continent-counter__name {
+          color: $logo-blue;
+          margin-bottom: 4px;
+        }
+
+        & > .continent-counter__value {
+          color: $gray-text;
+          margin-bottom: 0;
+        }
+      }
+    }
+  }
+
+  & section.success-stories__tell-your-story {
+    background-color: $dark-bg-blue;
+    padding: 92px 0 92px 0;
+    text-align: center;
+    margin-bottom: -50px; // to pull the footer's default margin-top up, since we have a fill color
+
+    @media #{$lg} {
+      background-image: url("~images/success_stories/tell_your_story_left_bg.webp"),
+                        url("~images/success_stories/tell_your_story_right_bg.webp");
+      background-position: -20% bottom, 120% top;
+      background-size: auto, auto;
+      background-repeat: no-repeat, no-repeat;
+    }
+
+    @media #{$xl} {
+      background-position: bottom left, top right;
+    }
+
+    @media #{$sm} {
+      padding: 72px 0 60px 0;
+    }
+
+    @media #{$xs} {
+      padding: 52px 0 50px 0;
+    }
+
+    & > .l-container {
+      max-width: 635px;
+
+      @media #{$md} {
+        max-width: 100%;
+      }
+    }
+
+    & .headline {
+      margin-bottom: 58px;
+      color: #FFFFFF;
+    }
+
+    & p.headline__subtitle {
+      color: white;
+    }
+  }
+}

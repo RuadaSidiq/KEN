@@ -1,0 +1,692 @@
+@use "../variables" as *;
+
+.embedded-video {
+  border: 1px solid $gray-border;
+  background-color: $gray-bg-light;
+  border-radius: 2px;
+  display: block;
+  width: 100%;
+  clear: both;
+  cursor: auto;
+  position: relative;
+  overflow: hidden;
+
+  & > .embedded-video--video {
+    width: 100%;
+    overflow: hidden;
+    position: relative;
+    display: block;
+    float: none;
+    padding-bottom: 56.16%;
+    background-color: $white;
+
+    & > picture > img {
+      cursor: pointer;
+    }
+
+    & > picture > img, & > iframe {
+      opacity: 1;
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+    }
+  }
+
+  & > .embedded-video--options {
+    overflow: hidden;
+    animation: expandHeight 2s;
+    position: relative;
+    background-color: $white;
+  }
+
+  // The controls, the concept timeline and the tabs
+  .embedded-video__header {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 20px 30px;
+
+    @media #{$sm} {
+      padding: 20px;
+    }
+  }
+
+  // Underlined tabs, sitting on the panel's top border. Buttons, so they
+  // work with the keyboard.
+  .embedded-video__tabs {
+    display: flex;
+    // Long labels (e.g. Spanish) wrap onto a second row on phones
+    flex-wrap: wrap;
+    column-gap: 20px;
+    margin-bottom: -20px;
+
+    & > button {
+      padding: 8px 0;
+      border: 0;
+      border-bottom: 3px solid transparent;
+      background: none;
+      font-family: var(--regular);
+      font-size: $tiny-font-size;
+      line-height: 1.2;
+      color: $gray-text;
+      cursor: pointer;
+
+      &:hover {
+        color: $logo-blue;
+      }
+
+      // _base.scss removes the outline on every focus
+      &:focus-visible {
+        outline: 2px solid $logo-blue;
+        outline-offset: 2px;
+      }
+
+      &.active {
+        border-bottom-color: $logo-blue;
+        font-family: var(--medium);
+        color: $gray-text;
+        cursor: default;
+      }
+    }
+  }
+
+  // What the tabs show: the concept card or overview, the highlights or
+  // the transcript
+  .embedded-video__panel {
+    border-top: 1px solid $gray-border;
+    padding: 30px;
+
+    @media #{$sm} {
+      padding: 20px;
+    }
+
+    & > .video-timestamps > table {
+      margin: 0;
+    }
+  }
+
+  .embedded-video__transcript {
+    max-height: 400px;
+    overflow: auto;
+    color: $gray-text;
+    line-height: 20px;
+    font-size: 14px;
+    font-family: var(--regular);
+
+    & p {
+      font-size: 14px;
+      color: $gray-text;
+      line-height: 21px;
+      margin-bottom: 20px;
+      font-family: var(--regular);
+
+      &:last-child {
+        margin-bottom: 0;
+      }
+    }
+  }
+
+  & > .embedded-video--content {
+    text-decoration: none;
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    gap: 10px;
+    padding: 25px 30px;
+
+    @media #{$sm} {
+      padding: 20px;
+      width: 100%;
+      float: none;
+    }
+
+    & > .embedded-video--title {
+      font-size: 14px;
+      font-family: var(--regular);
+      color: $logo-blue;
+      font-weight: normal;
+      overflow: visible;
+      white-space: normal;
+      text-overflow: inherit;
+      line-height: 20px;
+      margin: 0;
+
+      & a {
+        color: $logo-blue;
+        text-decoration: none;
+      }
+
+      & > .embedded-video--admin-link {
+        margin-left: 6px;
+      }
+    }
+
+    & > .embedded-video--description {
+      margin-top: 0;
+      overflow: visible;
+      white-space: normal;
+      text-overflow: inherit;
+      font-family: var(--light);
+      color: $gray-text;
+      font-size: $tiny-font-size;
+      line-height: 20px;
+    }
+  }
+
+  .milestone {
+    position: relative;
+    margin-bottom: 0;
+  }
+
+  .embedded-video__feedback {
+    display: flex;
+
+    & a {
+      display: flex;
+      color: $gray-text-light;
+      cursor: pointer;
+
+      &:hover {
+        color: $logo-blue;
+      }
+    }
+
+    & .fa-flag {
+      width: 14px;
+      height: 14px;
+    }
+  }
+
+  .close {
+    top: 10px;
+    right: 20px;
+    position: absolute;
+    width: 19px;
+    height: 18px;
+    cursor: pointer;
+    z-index: 1001;
+    padding: 15px;
+    background: transparent url("~images/application/crosssign.webp") no-repeat scroll center center
+  }
+}
+
+.trial-banner-wrapper {
+  position: relative;
+
+  > .embedded-video {
+    border: 2px solid $green;
+  }
+
+  > .trial-tag {
+    position: absolute;
+    top: -11px;
+    right: 38px;
+    z-index: 1;
+    justify-content: center;
+    cursor: pointer;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+}
+
+$concept-timeline-gap: 5px;
+$concept-timeline-segment: #bae2ff;
+$concept-timeline-remember-bg: #f0f7fd;
+
+// Each segment's minimum width, shrunk when the bar can't fit `--segments`
+// of them at that width
+@function concept-timeline-min-segment($width) {
+  @return min(#{$width}, calc((100% - (var(--segments) - 1) * #{$concept-timeline-gap}) / var(--segments)));
+}
+
+.concept-timeline {
+  &__bar {
+    position: relative;
+    display: flex;
+    // As tall as the active segment, so the bar keeps its height
+    align-items: center;
+    gap: $concept-timeline-gap;
+    height: 12px;
+  }
+
+  &__segment {
+    // The grow factor (the span's length) is set inline in
+    // concept_timeline.js
+    flex: 0 1 0;
+    min-width: concept-timeline-min-segment(16px);
+    height: 8px;
+    border: none;
+    border-radius: 2px;
+    background-color: $concept-timeline-segment;
+    cursor: pointer;
+    padding: 0;
+    transition: background-color 0.15s, height 0.15s;
+
+    // Bigger touch targets
+    @media #{$sm} {
+      min-width: concept-timeline-min-segment(24px);
+    }
+
+    &:hover {
+      background-color: $logo-blue-light;
+    }
+
+    &--active {
+      height: 12px;
+      background-color: $logo-blue;
+
+      &:hover {
+        background-color: $logo-blue;
+      }
+    }
+
+    // _base.scss removes the outline on every focus
+    &:focus-visible {
+      outline: 2px solid $logo-blue;
+      outline-offset: 2px;
+    }
+  }
+
+  &__tooltip {
+    position: absolute;
+    // Its left is set in concept_timeline.js, inside the bar
+    top: calc(100% + 8px);
+    background-color: $white;
+    border: 1px solid $gray-border;
+    border-radius: 4px;
+    padding: 6px 10px;
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+    pointer-events: none;
+    z-index: 10;
+    // As wide as its text, but never wider than the bar: a long name wraps
+    width: max-content;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+
+  &__tooltip-image {
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+    object-fit: contain;
+    border: 1px solid $gray-border;
+    border-radius: 4px;
+    padding: 1px;
+    background-color: $white;
+  }
+
+  &__tooltip-name {
+    font-size: $mini-font-size;
+    color: $gray-text;
+    font-family: var(--medium);
+    line-height: 1.3;
+  }
+
+  &__tooltip-alt-name {
+    font-size: 11px;
+    color: $gray-text-light;
+    font-family: var(--light);
+    line-height: 1.3;
+  }
+
+  // The Concepts tab until a concept plays: all of them as pills
+  &__overview-title {
+    margin: 0 0 20px;
+    font-family: var(--light);
+    font-size: $tiny-font-size;
+    line-height: 1.2;
+    color: $gray-text-light;
+  }
+
+  &__pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  &__pill {
+    max-width: 100%;
+    padding: 6px 12px;
+    border: 1px solid $gray-border;
+    border-radius: 100px;
+    background-color: $white;
+    font-family: var(--regular);
+    font-size: $smallest-font-size;
+    line-height: 1;
+    color: $gray-text;
+    text-align: left;
+    cursor: pointer;
+
+    &:hover,
+    &:focus-visible {
+      border-color: $logo-blue;
+      color: $logo-blue;
+    }
+
+    &--more {
+      font-family: var(--medium);
+    }
+  }
+
+  &__card {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+
+    // Too narrow for the image beside the body: the image goes on top
+    @media #{$sm} {
+      flex-direction: column;
+      align-items: stretch;
+    }
+  }
+
+  &__image {
+    width: 160px;
+    height: 160px;
+    flex-shrink: 0;
+    object-fit: contain;
+    border: 1px solid $gray-border;
+    border-radius: 4px;
+    box-sizing: border-box;
+    background-color: $white;
+
+    @media #{$sm} {
+      align-self: center;
+    }
+  }
+
+  // Users on the preview: the image and facts are blurred like the table
+  // quiz's covers (.facts-table__cover). The blur is on the contents, so
+  // the focus ring around them stays sharp.
+  &__cover {
+    cursor: pointer;
+    user-select: none;
+
+    > * {
+      filter: blur(5px);
+    }
+
+    // _base.scss removes the outline on every focus
+    &:focus-visible {
+      outline: 2px solid $logo-blue;
+      outline-offset: 2px;
+    }
+
+    // Around the image, in its place in the card
+    &--image {
+      flex-shrink: 0;
+      line-height: 0;
+
+      @media #{$sm} {
+        align-self: center;
+      }
+    }
+  }
+
+  &__card-body {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  &__card-header {
+    display: flex;
+    // Top-aligned, so the arrows stay put when a long name wraps
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 20px;
+  }
+
+  &__card-title {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    flex: 1;
+    min-width: 0;
+
+    // Centred on the name's first line
+    .circle {
+      flex-shrink: 0;
+      margin: 5px 0 0;
+    }
+  }
+
+  &__names {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  &__name {
+    font-family: var(--medium);
+    font-size: $lead-font-size;
+    font-weight: $medium-font-weight;
+    line-height: 1.5;
+    color: $gray-text;
+
+    @media #{$sm} {
+      font-size: 20px;
+    }
+  }
+
+  &__alt-name {
+    font-family: var(--light);
+    font-size: $tiny-font-size;
+    line-height: 1.2;
+    color: $gray-text-light;
+  }
+
+  // Under the names: "Synonyms:" in medium, the synonyms in regular
+  &__synonyms {
+    margin-top: 4px;
+    font-family: var(--regular);
+    font-size: $tiny-font-size;
+    line-height: 1.5;
+    color: $gray-text;
+  }
+
+  &__synonyms-label {
+    font-family: var(--medium);
+    font-weight: $medium-font-weight;
+  }
+
+  &__name-end {
+    white-space: nowrap;
+  }
+
+  // Admins only: the Learnable's edit page, after its name like the
+  // pencil on study unit pages. Sized to the name's letters.
+  &__admin-link {
+    margin-left: 0.3em;
+    font-size: 0.75em;
+    color: $logo-blue;
+  }
+
+  // A fact's pencil shows only while the fact is hovered or the pencil
+  // has keyboard focus, so the card stays calm. Transparent rather than
+  // hidden, so it can still be tabbed to.
+  &__editable {
+    // Blue and plain despite .study-unit-content's grey, underlined list
+    // links
+    .concept-timeline__admin-link {
+      margin-left: 6px;
+      opacity: 0;
+      font-size: inherit;
+      color: $logo-blue;
+      text-decoration: none;
+    }
+
+    &:hover .concept-timeline__admin-link,
+    &:focus-within .concept-timeline__admin-link {
+      opacity: 1;
+    }
+  }
+
+  &__nav {
+    display: flex;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+
+  &__nav-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border: 0.5px solid $logo-blue;
+    border-radius: 0;
+    background: $white;
+    color: $logo-blue;
+    cursor: pointer;
+    padding: 0;
+    transition: background-color 0.15s;
+
+    svg.fa {
+      width: 12px;
+      height: 12px;
+    }
+
+    &:hover:not(:disabled) {
+      background-color: $logo-blue-bg;
+    }
+
+    &:disabled {
+      opacity: 0.35;
+      cursor: default;
+    }
+
+    &:focus-visible {
+      outline: 2px solid $logo-blue;
+      outline-offset: 2px;
+    }
+  }
+
+  // The facts to remember, in a tinted box. The title stays readable on
+  // a locked card; only the facts below it are covered.
+  &__remember {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 15px;
+    border-radius: 8px;
+    background-color: $concept-timeline-remember-bg;
+  }
+
+  &__remember-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--medium);
+    font-size: $small-font-size;
+    line-height: 1.5;
+    color: $logo-blue;
+
+    svg.fa {
+      width: 14px;
+      height: 14px;
+    }
+  }
+
+  &__muscle-facts {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 10px;
+
+    // Nothing below it: no rule under its last row
+    &:last-child {
+      margin-bottom: 0;
+
+      tr:last-child > * {
+        border-bottom: 0;
+      }
+    }
+
+    th,
+    td {
+      font-size: $tiny-font-size;
+      line-height: 1.5;
+      padding: 6px 0;
+      text-align: left;
+      vertical-align: top;
+      border-bottom: 1px solid rgba($logo-blue, 0.15);
+    }
+
+    tr:first-child {
+      th,
+      td {
+        padding-top: 0;
+      }
+    }
+
+    // As wide as the longest label ("Innervation"), which never wraps
+    th {
+      width: 1%;
+      white-space: nowrap;
+      padding-right: 16px;
+      color: $gray-text;
+      font-family: var(--medium);
+      font-weight: $medium-font-weight;
+    }
+
+    td {
+      color: $gray-text;
+      font-family: var(--regular);
+
+      ul {
+        margin: 0;
+        padding-left: 16px;
+      }
+
+      li {
+        color: $gray-text;
+        font-family: var(--regular);
+        font-size: $tiny-font-size;
+        line-height: 1.5;
+        margin: 0;
+      }
+    }
+  }
+
+  // "+ N more" under a muscle's first functions
+  &__show-more {
+    padding: 0;
+    border: 0;
+    background: none;
+    font-family: var(--medium);
+    font-size: $tiny-font-size;
+    line-height: 1.5;
+    color: $logo-blue;
+    cursor: pointer;
+
+    &:hover,
+    &:focus-visible {
+      text-decoration: underline;
+    }
+  }
+
+  &__facts {
+    margin: 0;
+    padding-left: 21px;
+    color: $gray-text;
+    font-family: var(--regular);
+    list-style: disc;
+
+    li {
+      font-size: $tiny-font-size;
+      line-height: 1.5;
+      margin-bottom: 5px;
+
+      &:last-child {
+        margin-bottom: 0;
+      }
+    }
+  }
+}

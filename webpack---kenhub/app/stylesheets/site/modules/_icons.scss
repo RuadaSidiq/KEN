@@ -1,0 +1,102 @@
+// CIRCLES
+// ----------
+
+@use "../variables" as *;
+
+.circle-group {
+  margin-top: 30px;
+  margin-bottom: 30px;
+}
+
+.circle {
+  transition: background-color 0.2s ease-out, color 0.2s ease-out;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 40px;
+  width: 40px;
+  border-radius: 50%;
+  background-color: $logo-blue;
+  color: #FFF;
+  margin-right: 3px;
+  margin-bottom: 3px;
+  font-size: 20px;
+  text-decoration: none;
+  flex-shrink: 0;
+
+  &:not(.circle--no-hover):hover {
+    background-color: $logo-blue-darkened;
+    color: #FFF;
+  }
+
+  &.white {
+    background-color: #FFF;
+    color: $logo-blue;
+    &:hover {
+      color: #FFF;
+      background-color: $logo-blue;
+    }
+  }
+
+  &.green {
+    background-color: $green;
+    &:hover {
+      background-color: $green;
+    }
+  }
+
+  &.red {
+    background-color: $red;
+    &:hover {
+      background-color: $red;
+    }
+  }
+
+  &.gray {
+    background-color: $gray-text-light;
+    &:hover {
+      background-color: $gray-text-light;
+    }
+  }
+
+  &--light-gray {
+    background-color: #c0c9d1;
+    &:hover {
+      background-color: $gray-text-light;
+    }
+  }
+
+  &--medium-gray {
+    background-color: #AAA;
+  }
+
+  &.circle-small {
+    height: 20px;
+    width: 20px;
+    font-size: 8px;
+    margin-bottom: 0;
+  }
+
+  &.circle--half-medium {
+    height: 25px;
+    width: 25px;
+    font-size: 12px;
+    margin-bottom: 0;
+  }
+
+  &.circle-medium {
+    height: 30px;
+    width: 30px;
+    min-width: 30px;
+    font-size: 14px;
+    margin-bottom: 0;
+    margin-right: 0;
+  }
+
+  &.circle--big {
+    height: 50px;
+    width: 50px;
+    font-size: 18px;
+    margin-bottom: 0;
+  }
+}

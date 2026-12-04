@@ -1,0 +1,373 @@
+@use "../variables" as *;
+
+.modal-trial-extension {
+  max-width: 600px;
+  width: 100%;
+  margin-left: -300px;
+  border-radius: 4px;
+  padding: 0;
+
+  @media #{$xs} {
+    max-width: 100%;
+    margin-left: 0;
+  }
+}
+
+.trial-extension-close {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  line-height: 1;
+  z-index: 1;
+
+  .fa {
+    width: 14px;
+    height: 14px;
+    fill: $gray-text-light;
+  }
+
+  &:hover .fa {
+    fill: $gray-text;
+  }
+}
+
+// Step 1: Offer
+.trial-extension-offer {
+  background: linear-gradient(to bottom, $logo-blue-lightest, white 70%);
+  text-align: center;
+  padding: 50px 40px 20px;
+
+  @media #{$xs} {
+    padding: 30px 20px 15px;
+  }
+
+  &__image {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 120px;
+    height: 120px;
+    margin-bottom: 20px;
+    background-color: white;
+    border-radius: 50%;
+
+    img {
+      height: 67px;
+      width: auto;
+    }
+  }
+
+  &__subtitle {
+    color: $gray-text-light;
+    font-size: $small-font-size;
+    text-transform: uppercase;
+    line-height: 1.2;
+    margin-bottom: 5px;
+
+    @media #{$xs} {
+      font-size: $mini-font-size;
+    }
+  }
+
+  &__title {
+    color: $logo-blue;
+    font-size: $headlines-font-size;
+    font-family: var(--light);
+    line-height: 1.2;
+    margin: 0 0 5px;
+
+    @media #{$xs} {
+      font-size: 26px;
+    }
+  }
+
+  &__body {
+    color: $gray-text-light;
+    font-size: $standard-font-size;
+    font-family: var(--light);
+    line-height: 1.5;
+    margin-bottom: 40px;
+
+    @media #{$xs} {
+      font-size: $small-font-size;
+    }
+  }
+
+  &__cta {
+    display: block;
+    width: 300px;
+    max-width: 100%;
+    margin: 0 auto 18px;
+  }
+
+  &__cancel-note {
+    color: $gray-text-light;
+    font-size: $mini-font-size;
+    line-height: 1.35;
+    margin-bottom: 0;
+  }
+
+  &__dismiss {
+    &.btn-link {
+      display: inline-block;
+      color: $gray-text-lightest;
+      font-size: $mini-font-size;
+      font-family: var(--regular);
+      text-transform: none;
+      text-decoration: underline;
+      letter-spacing: normal;
+      padding: 0;
+      margin: 0;
+
+      &:hover,
+      &:focus {
+        color: $gray-text-light;
+        text-decoration: underline;
+      }
+    }
+  }
+}
+
+// Step 2: Payment
+.trial-extension-payment {
+  padding: 40px;
+
+  @media #{$xs} {
+    padding: 20px;
+  }
+
+  &__title {
+    color: $logo-blue;
+    font-size: 24px;
+    font-family: var(--light);
+    line-height: 1.2;
+    margin: 0 0 5px;
+
+    @media #{$xs} {
+      font-size: 20px;
+    }
+  }
+
+  &__subtitle {
+    color: $gray-text-light;
+    font-family: var(--regular);
+    font-size: $small-font-size;
+    line-height: 1.5;
+    margin-bottom: 20px;
+
+    @media #{$xs} {
+      font-size: $tiny-font-size;
+    }
+  }
+
+  &__info-box {
+    background-color: $green-bg-light;
+    border-radius: 2px;
+    padding: 15px;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 20px;
+
+    strong {
+      display: block;
+      font-family: var(--medium);
+      font-size: $small-font-size;
+      color: $gray-text;
+
+      @media #{$xs} {
+        font-size: $tiny-font-size;
+      }
+    }
+
+    p {
+      font-family: var(--light);
+      font-size: $tiny-font-size;
+      color: $gray-text;
+      margin: 0;
+      line-height: 1.5;
+
+      @media #{$xs} {
+        font-size: $mini-font-size;
+      }
+    }
+  }
+
+  &__check-icon {
+    width: 20px;
+    height: 20px;
+    fill: $gray-text;
+    flex-shrink: 0;
+  }
+
+  &__plan {
+    margin-bottom: 20px;
+  }
+
+  &__plan-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 15px;
+    border: 1px solid $gray-border;
+    border-radius: 2px 2px 0 0;
+    margin-bottom: -1px;
+
+    span {
+      font-family: var(--light);
+      font-size: $small-font-size;
+      color: $gray-text;
+      line-height: 1.2;
+
+      @media #{$xs} {
+        font-size: $mini-font-size;
+      }
+
+      strong {
+        font-family: var(--medium);
+      }
+
+      // the /mo suffix keeps the price's look
+      &.trial-extension-payment__per-month {
+        font: inherit;
+        color: inherit;
+      }
+    }
+
+    .btn-link {
+      font-family: var(--light);
+      font-size: $tiny-font-size;
+      color: $logo-blue;
+      text-transform: none;
+      letter-spacing: normal;
+      line-height: 1.2;
+      padding: 0;
+      margin: 0;
+
+      @media #{$xs} {
+        font-size: $mini-font-size;
+      }
+    }
+  }
+
+  &__change-wrapper {
+    position: relative;
+  }
+
+  &__original-price {
+    text-decoration: line-through;
+    color: $gray-text-light;
+    font-family: var(--light);
+  }
+
+  &__discounted-price {
+    color: $red-darkened;
+  }
+
+  &__first-month-notice {
+    background-color: $gray-bg-light;
+    padding: 5px 15px;
+    font-family: var(--light);
+    font-size: $smallest-font-size;
+    color: $gray-text;
+    line-height: 1.5;
+  }
+
+  .divider {
+    height: 1px;
+    background: $gray-border;
+    margin-bottom: 20px;
+  }
+
+  &__form-wrapper {
+    position: relative;
+    min-height: 200px;
+  }
+
+  .spinner {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
+
+  &__form {
+    margin-bottom: 0;
+  }
+
+  form {
+    margin: 0;
+  }
+
+  &__cta {
+    margin-top: 20px;
+    margin-bottom: 0;
+    text-transform: uppercase;
+    font-family: var(--medium);
+  }
+
+  &__legal {
+    color: $gray-text-light;
+    font-size: $smallest-font-size;
+    text-align: left;
+    line-height: 1.2;
+    margin: 0;
+    background: #f7f7f7;
+    border: 1px solid $gray-border;
+    border-radius: 0 0 2px 2px;
+    padding: 10px 14px;
+
+    @media #{$xs} {
+      font-size: $smallest-font-size;
+    }
+
+    a {
+      color: $gray-text-lightest;
+      text-decoration: underline;
+    }
+  }
+}
+
+// Plan selector dropdown
+.trial-extension-plan-selector {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  z-index: 10;
+  width: 184px;
+  background: white;
+  border: 1px solid $gray-border;
+  border-radius: 2px;
+  overflow: hidden;
+
+  &__option {
+    display: block;
+    width: 100%;
+    padding: 10px;
+    border: none;
+    background: white;
+    cursor: pointer;
+    font-family: var(--regular);
+    font-size: $tiny-font-size;
+    color: $gray-text;
+    line-height: 1.2;
+    text-align: left;
+
+    & + & {
+      border-top: 1px solid $gray-border;
+    }
+
+    &:hover {
+      background-color: $logo-blue-bg;
+    }
+
+    &--selected,
+    &--selected:hover {
+      background-color: $logo-blue-bg;
+    }
+  }
+}

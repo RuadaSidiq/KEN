@@ -1,0 +1,431 @@
+@use "variables" as *;
+
+// Translation mode highlights
+.i18n-highlight {
+  outline: 2px dashed #e74c3c;
+  outline-offset: 2px;
+  cursor: pointer;
+  transition: outline-color 0.2s;
+
+  &.i18n-translated {
+    outline-color: #27ae60;
+  }
+
+  &.i18n-done {
+    outline: 1px dashed #27ae60;
+  }
+
+  &.i18n-active {
+    outline: 3px solid $gold;
+    outline-offset: 2px;
+    background: rgba(52, 152, 219, 0.1);
+  }
+
+  &.i18n-peeking {
+    background: rgba(52, 152, 219, 0.08);
+  }
+
+  &.i18n-highlights-off {
+    outline: none;
+    background: none;
+
+    .i18n-check {
+      display: none;
+    }
+  }
+}
+
+.i18n-check {
+  position: absolute;
+  top: -11px;
+  right: -11px;
+  width: 14px;
+  height: 14px;
+  line-height: 14px;
+  text-align: center;
+  font-size: 9px;
+  font-weight: 700;
+  border-radius: 3px;
+  border: 1.5px solid $gray-border-dark;
+  background: $white;
+  color: transparent !important; // stylelint-disable-line
+  cursor: pointer;
+  z-index: 100;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+  user-select: none;
+
+  &:hover {
+    border-color: #27ae60;
+    color: #27ae60 !important; // stylelint-disable-line
+    background: #f0faf3;
+  }
+}
+
+// Sidebar
+.translation-tool__sidebar {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 380px;
+  height: 100vh;
+  background: $white;
+  border-left: 3px solid $logo-blue;
+  box-shadow: -4px 0 20px rgba(0, 0, 0, 0.15);
+  z-index: 10000;
+  display: flex;
+  flex-direction: column;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 14px;
+  color: $gray-text;
+}
+
+.translation-tool__header {
+  padding: 14px 20px;
+  background: $logo-blue;
+  color: $white;
+
+  h3 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+    color: $white;
+  }
+}
+
+.translation-tool__header-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.translation-tool__counter {
+  font-size: 12px;
+  opacity: 0.85;
+}
+
+.translation-tool__header-controls {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.translation-tool__header-btn {
+  padding: 4px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 4px;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 12px;
+  cursor: pointer;
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.15);
+    color: $white;
+  }
+
+  &.active {
+    background: rgba(255, 255, 255, 0.25);
+    color: $white;
+    border-color: rgba(255, 255, 255, 0.7);
+  }
+}
+
+.translation-tool__hint {
+  display: block;
+  font-size: 11px;
+  opacity: 0.7;
+}
+
+.translation-tool__body {
+  flex: 1;
+  padding: 20px;
+  overflow-y: auto;
+}
+
+.translation-tool__field {
+  margin-bottom: 16px;
+
+  label {
+    display: block;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    color: $gray-text-light;
+    margin-bottom: 4px;
+  }
+}
+
+.translation-tool__key {
+  display: block;
+  padding: 8px 10px;
+  background: $gray-bg;
+  border-radius: 4px;
+  font-size: 12px;
+  word-break: break-all;
+}
+
+.translation-tool__original {
+  padding: 10px;
+  background: $gray-bg-light;
+  border: 1px solid $gray-border;
+  border-radius: 4px;
+  line-height: 1.5;
+}
+
+.translation-tool__input {
+  width: 100%;
+  padding: 10px;
+  border: 2px solid $gray-border;
+  border-radius: 4px;
+  font-size: 14px;
+  line-height: 1.5;
+  resize: vertical;
+  box-sizing: border-box;
+
+  &:focus {
+    border-color: $logo-blue;
+    outline: none;
+  }
+}
+
+.translation-tool__input-hint {
+  display: block;
+  margin-top: 4px;
+  font-size: 11px;
+  color: $gray-text-lightest;
+}
+
+.translation-tool__status-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.translation-tool__btn.secondary {
+  &.active {
+    background: $green-bg-light;
+    border-color: $green;
+    color: $darker-green;
+  }
+
+  .translation-tool__done-check {
+    opacity: 0.3;
+  }
+
+  &.active .translation-tool__done-check {
+    opacity: 1;
+  }
+}
+
+.translation-tool__status {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 3px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  margin-left: auto;
+
+  &.translated,
+  &.approved {
+    background: $green-bg-light;
+    color: $darker-green;
+  }
+
+  &.missing,
+  &.unchanged {
+    background: $red-bg-light;
+    color: $cranberry;
+  }
+}
+
+.translation-tool__actions {
+  padding: 16px 20px;
+  border-top: 1px solid $gray-border;
+  background: $gray-bg-light;
+}
+
+.translation-tool__nav {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.translation-tool__save {
+  margin-bottom: 12px;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.translation-tool__save .primary {
+  flex: 2;
+}
+
+.translation-tool__save .secondary {
+  flex: 1;
+}
+
+.translation-tool__nav button {
+  flex: 1;
+}
+
+.translation-tool__export {
+  display: flex;
+  gap: 8px;
+}
+
+.translation-tool__btn {
+  padding: 8px 14px;
+  border: 1px solid $gray-border;
+  border-radius: 4px;
+  background: $white;
+  cursor: pointer;
+  font-size: 13px;
+  transition: background 0.15s;
+  margin: 0;
+  color: $gray-text;
+  width: auto;
+
+  &:hover {
+    background: $gray-bg-dark;
+  }
+
+  &:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+
+  &.primary {
+    background: $logo-blue;
+    color: $white;
+    border-color: $logo-blue-darkened;
+    font-weight: 600;
+
+    &:hover {
+      background: $logo-blue-darkened;
+    }
+
+    small {
+      font-weight: 400;
+      opacity: 0.8;
+    }
+  }
+
+  &.export {
+    flex: 1;
+    background: $green;
+    color: $white;
+    border-color: $green-darkened;
+
+    &:hover {
+      background: $green-darkened;
+    }
+  }
+
+  &.copy {
+    flex: 1;
+    background: $logo-blue;
+    color: $white;
+    border-color: $logo-blue-darkened;
+    transition: transform 0.15s, background 0.15s;
+
+    &:hover {
+      background: $logo-blue-darkened;
+    }
+
+    &.copied {
+      transform: scale(0.93);
+      background: $green;
+      border-color: $green-darkened;
+    }
+  }
+
+  &.danger {
+    color: $cranberry;
+    border-color: $cranberry;
+
+    &:hover {
+      background: $red-bg-light;
+    }
+  }
+}
+
+body.translation-tool-show-tooltips {
+  [data-tooltip-target="tooltip"] {
+    display: block !important; // stylelint-disable-line
+  }
+
+  .enable-tooltip .tooltip {
+    display: block !important; // stylelint-disable-line
+  }
+
+}
+
+// Shrink the entire page to make room for sidebar,
+// similar to how devtools docked right works
+body:has(#translation_tool) {
+  width: calc(100vw - 380px);
+  overflow-x: hidden;
+}
+
+// Undo global .btn responsive styles inside the sidebar —
+// the sidebar is fixed-width so viewport breakpoints shouldn't affect it
+@media #{$md} {
+  .translation-tool__sidebar .btn {
+    display: inline-flex;
+    margin-right: 0;
+
+    + .btn {
+      margin-top: 0;
+    }
+  }
+}
+
+// Mobile preview mode
+// Uses an iframe so the page gets a real 375px viewport
+// with working media queries
+body.translation-mobile-view {
+  width: 100vw;
+  overflow: hidden;
+  height: 100vh;
+  background: $dark-bg-blue;
+
+  // Hide all page content
+  > *:not(#translation_tool):not(#translation-mobile-frame) {
+    display: none !important; // stylelint-disable-line
+  }
+
+  > #translation_tool {
+    display: block !important; // stylelint-disable-line
+  }
+
+  #translation-mobile-frame {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    width: 375px;
+    height: calc(100vh - 40px);
+    border: none;
+    border-radius: 24px;
+    box-shadow:
+      0 0 0 4px #1a1a1a,
+      0 0 40px rgba(0, 0, 0, 0.4);
+    z-index: 9999;
+    background: $white;
+  }
+
+  .translation-tool__sidebar {
+    left: 415px;
+    right: auto;
+    width: calc(100vw - 435px);
+    max-width: 420px;
+    height: calc(100vh - 40px);
+    top: 20px;
+    border-radius: 8px;
+    border-left: none;
+  }
+}

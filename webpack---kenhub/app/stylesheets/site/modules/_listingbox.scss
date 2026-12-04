@@ -1,0 +1,597 @@
+@use "sass:color";
+@use "../variables" as *;
+
+.listingbox {
+  border: 1px solid $gray-border;
+  margin-bottom: 30px;
+  border-radius: 2px;
+
+  @media #{$md} {
+    width: 100%
+  }
+
+  &.completed {
+    border-top: 3px solid $gold;
+
+    .listingbox__topic > h2.listingbox__title {
+      color: $gold;
+    }
+
+    .listingbox__topic .progress-bar .progress-bar__fill {
+      background: linear-gradient(to right, color.adjust($gold, $lightness: 15%) 10%, $gold 50%, color.adjust($gold, $lightness: 15%) 90%);
+    }
+
+    .listingbox__topic .progress-number {
+      color: $gold;
+    }
+  }
+
+  .listingbox__header {
+    position: relative;
+  }
+
+  .listingbox__image {
+    height: 165px;
+    width: 165px;
+    position: absolute;
+    transform: translateY(-50%);
+    top: 50%;
+
+    @media #{$sm} {
+      display: none;
+    }
+
+    @media #{$xs} {
+      display: block;
+      float: none;
+      position: relative;
+      transform: unset;
+      top: 0;
+      text-align: center;
+      height: 205px;
+      width: 100%;
+      border-bottom: 1px solid $gray-border;
+    }
+
+    img {
+      height: 100%;
+      display: table-cell;
+      vertical-align: middle;
+      text-align: center;
+      position: absolute;
+
+      @media #{$xs} {
+        left: calc(50% - 102.5px);
+      }
+    }
+  }
+
+  .listingbox__topic {
+    min-height: 165px;
+    margin-left: 165px;
+    background-color: #fff;
+    border-left: 1px solid #ececec;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+
+    @media #{$md} {
+      width: calc(100% - 165px);
+    }
+
+    @media #{$sm} {
+      margin-left: 0;
+      border-left: none;
+      height: auto;
+      width: 100%;
+    }
+
+    @media #{$xs} {
+      padding: 15px;
+
+    }
+
+    & > .listingbox__title.listingbox__title {
+      margin-bottom: 10px;
+      font-size: 24px;
+      line-height: 30px;
+      margin-top: 0;
+      font-family: var(--regular);
+      color: $logo-blue;
+      font-weight: normal;
+      clear: none;
+      text-wrap: balance;
+
+      @media #{$xs} {
+        font-size: 16px;
+        line-height: 16px;
+      }
+    }
+
+    & > .listingbox__description {
+      font-family: var(--light);
+      color: $gray-text-light;
+      font-size: 13px;
+      margin-top: 0;
+      line-height: 20px;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+
+      @media #{$xs} {
+        margin-bottom: 0;
+        display: block;
+        -webkit-line-clamp: unset;
+        -webkit-box-orient: unset;
+        overflow: visible;
+      }
+
+      & > a {
+        color: $gray-text-light;
+
+        &:hover {
+          color: $gray-text-light;
+        }
+      }
+    }
+
+    & .listingbox__progress {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1;
+      min-width: 0;
+
+      @media #{$xs} {
+        flex: 1;
+        width: 100%;
+      }
+    }
+
+    & .listingbox__actions {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      margin-top: 12px;
+      width: 100%;
+
+      @media #{$xs} {
+        flex-direction: column;
+        width: 100%;
+        margin-top: 15px;
+        gap: 20px;
+      }
+
+      & .btn {
+        flex-shrink: 0;
+        margin-left: auto;
+
+        @media #{$xs} {
+          width: 100%;
+        }
+
+        .fa-play-regular {
+          font-size: 1.25em;
+          margin-left: 2px;
+        }
+      }
+    }
+
+    & .progress-bar {
+      background-color: $gray-bg;
+      border-radius: 4px;
+      height: 8px;
+      overflow: hidden;
+      position: relative;
+      flex: 1;
+      min-width: 0;
+
+      @media #{$sm} {
+        min-width: 150px;
+      }
+
+      @media #{$xs} {
+        min-width: unset;
+      }
+
+      & .progress-bar__fill {
+        height: 100%;
+        transition: width 0.45s ease;
+        border-radius: 4px;
+        animation: loadingGradient 30s linear infinite forwards;
+        background: $logo-blue;
+        background: linear-gradient(to right, #5CBEFF 10%, #0099FF 50%, #5CBEFF 90%);
+        width: var(--progress, 0%);
+      }
+    }
+
+    & .progress-number {
+      font-size: $mini-font-size;
+      color: #3a5062;
+    }
+
+    & .reviewed {
+      color: $gray-text-light;
+      font-size: $mini-font-size;
+      font-family: var(--light);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+
+      & .fa {
+        background-color: $green;
+        border-radius: 15px;
+        padding: 2px;
+        color: $white;
+      }
+    }
+
+    & > .listingbox__icons {
+      font-family: var(--light);
+
+      @media #{$xs} {
+        display: none;
+      }
+
+      & > .listingbox__icon {
+        display: inline-block;
+        border-right: 1px solid #ececec;
+        margin-right: 20px;
+        padding-right: 20px;
+        color: $gray-text-lightest;
+
+        &:last-child {
+          border-right: none;
+          margin-right: 0;
+          padding-right: 0;
+        }
+
+        & > .fa {
+          margin-right: 5px;
+        }
+      }
+
+      & .enable-tooltip > .tooltip {
+        margin-top: 27px;
+        margin-left: -105px;
+      }
+
+      & img {
+        vertical-align: middle;
+        margin-right: 5px;
+      }
+    }
+  }
+
+  & .btn.btn-small {
+    font-size: 12px;
+  }
+
+  .listingbox__content {
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+
+    & > .trainingunit {
+      display: flex;
+      align-items: center;
+      border-top: 1px solid $gray-border;
+      padding: 20px;
+      gap: 15px;
+      background-color: $gray-bg-light;
+      position: relative;
+
+      @media #{$sm} {
+        padding: 15px;
+      }
+
+      @media #{$xs} {
+        padding-left: 10px;
+        gap: 10px;
+      }
+
+      &.completed {
+        background-color: $gold-bg-lighter;
+
+        & .trainingunit-cta {
+          background-color: $gold;
+        }
+
+        & .trainingunit-title, .bookmark {
+          color: #FFAA01; // Same color as the trophy in the medal
+        }
+      }
+
+      &.draft {
+        & .trainingunit-title {
+          color: $gray-text-light;
+        }
+      }
+
+      & .trainingunit-topic {
+        flex: 1;
+        display: flex;
+        align-items: center;
+        margin-right: auto;
+        max-width: 100%;
+        min-width: 0;
+        gap: 15px;
+
+        & .trainingunit-title {
+
+          & .hourglass-tooltip {
+            display: none;
+
+            &.show {
+              display: block;
+            }
+          }
+
+          & .fa-hourglass-now {
+            color: $red;
+          }
+        }
+      }
+
+      & .trainingunit-progress-circle {
+        width: $progress-donut-size;
+        height: $progress-donut-size;
+        position: relative;
+        z-index: 2;
+
+        & .progress-donut-container {
+          position: relative;
+          width: $progress-donut-size;
+          height: $progress-donut-size;
+
+          .progress-donut-ring {
+            position: absolute;
+            inset: 0;
+            border-radius: 50%;
+
+            &__inner {
+              position: absolute;
+              inset: 6px;
+              border-radius: 50%;
+              background: white;
+            }
+          }
+
+          & .fa-graduation-cap {
+            color: #E4E4E4;
+          }
+
+          & .full-mastery-badge {
+            & .fa {
+              color: $gold;
+            }
+          }
+        }
+      }
+
+      & .completed-badge {
+        width: $progress-donut-size;
+        height: $progress-donut-size;
+        background: $gold;
+        @include gold-shimmer(10s);
+        border-radius: 50%;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+
+        & .fa {
+          color: $gold-text;
+          font-size: $small-font-size;
+        }
+      }
+
+      & .progress-donut-icon {
+        position: absolute;
+        display: inline-flex;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        font-size: 14px;
+        aspect-ratio: 1;
+      }
+
+      & .trainingunit-details {
+        min-width: 0;
+        flex: 1;
+      }
+
+      & .trainingunit-title {
+        font-family: var(--regular);
+        font-size: 14px;
+        color: $logo-blue;
+        margin-bottom: 10px;
+        line-height: 18px;
+
+        @media #{$xs} {
+          margin-bottom: 5px;
+        }
+
+        @media #{$xs} {
+          margin-bottom: 0;
+        }
+
+        & .fa-hourglass-now,
+        & form {
+          position: relative;
+          z-index: 2;
+        }
+      }
+
+      & .trainingunit-description {
+        font-family: var(--light);
+        font-size: 13px;
+        display: inline-block;
+        color: $gray-text-light;
+        width: 100%;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        word-wrap: normal;
+
+        @media #{$xs} {
+          display: none;
+        }
+      }
+
+      & .badge.badge--small {
+        font-size: 8px;
+        min-height: 13px;
+        line-height: 14px;
+        padding: 0 8px;
+        margin-right: 5px;
+      }
+
+      & .trainingunit-cta {
+
+        &::after {
+          content: "";
+          position: absolute;
+          top: 0;
+          right: 0;
+          bottom: 0;
+          left: 0;
+          z-index: 1;
+        }
+
+        @media #{$sm} {
+          height: auto;
+          padding: 7px;
+          font-size: 9px;
+        }
+      }
+
+      & .trainingunit-progress {
+        display: flex;
+        margin-right: 15px;
+
+        @media #{$xs} {
+          margin-right: 10px;
+        }
+
+        & .btn.btn-small {
+          height: auto;
+          padding: 8px;
+
+          @media #{$sm} {
+            padding: 6px;
+          }
+        }
+
+        & > .videos-cta {
+          -moz-user-select: none;
+          -webkit-user-select: none;
+          -ms-user-select: none;
+          user-select: none;
+
+          &[data-hover] {
+            width: 65px;
+            transition: width .3s linear;
+            cursor: default;
+
+
+            &:before {
+              content: '';
+              text-overflow: ellipsis;
+              word-wrap: normal;
+              white-space: nowrap;
+              min-height: 4px;
+              display: none;
+            }
+          }
+
+          &[data-hover]:hover, &[data-hover]:active {
+            width: 89px;
+
+            & > span {
+              display: none;
+            }
+
+            &:before {
+              display: block;
+              content: attr(data-hover);
+            }
+          }
+        }
+      }
+    }
+  }
+
+  .listingbox__completed-items {
+    display: flex;
+    margin-bottom: 20px;
+
+    @media #{$xs} {
+      margin-bottom: 13px;
+    }
+
+    & .item {
+      flex: 1 1 auto;
+      max-width: 25px;
+      height: 4px;
+      border-radius: 2px;
+      background-color: $logo-blue-lightest;
+      margin-right: 4px;
+
+      &:last-of-type {
+        margin-right: 0;
+      }
+    }
+
+    & .complete {
+      background-color: $logo-blue;
+    }
+  }
+}
+
+.listingbox.show-completion-animation {
+  .listingbox__progress .progress-bar__fill {
+    animation: fillProgress var(--completion-animation-duration, 1.8s) cubic-bezier(0.85, 0, 1, 0.3) forwards,
+               loadingGradient 30s linear infinite forwards !important;
+  }
+
+  .listingbox__completed-medal {
+    transform: scale(0);
+    animation-duration: .65s;
+    animation-timing-function: ease-in-out;
+    animation-iteration-count: 1;
+    animation-name: bounceBadge;
+    animation-delay: var(--medal-animation-delay);
+    animation-fill-mode: forwards;
+  }
+}
+
+.listingbox-tooltip {
+  width: 150px;
+}
+
+@keyframes fillProgress {
+  from {
+    width: 0%;
+  }
+  to {
+    width: 100%;
+  }
+}
+
+@keyframes bounceBadge {
+  0% {
+    transform: scale(0);
+  }
+  60% {
+    transform: scale(1.15);
+  }
+  80% {
+    transform: scale(.95);
+  }
+  100% {
+    transform: scale(1);
+  }
+}

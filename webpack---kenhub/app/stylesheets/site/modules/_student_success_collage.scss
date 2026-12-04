@@ -1,0 +1,93 @@
+@use "../variables" as *;
+
+.student-success-collage {
+  margin: 100px 0 60px;
+  text-align: center;
+
+  @media #{$sm} {
+    margin: 40px 0 0;
+  }
+}
+
+.student-success-collage__list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px 40px;
+  max-width: 900px;
+  padding: 0;
+  margin: 0 auto;
+  list-style: none;
+
+  @media #{$sm} {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px 16px;
+  }
+
+  @media #{$xs} {
+    grid-template-columns: 1fr;
+  }
+}
+
+.student-success-collage__item {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  min-width: 0;
+  text-align: left;
+}
+
+.student-success-collage__avatar {
+  width: 60px;
+  height: 60px;
+  border-radius: 100px;
+  overflow: hidden;
+  border: 2px solid white;
+  background-color: $gray-border;
+  flex-shrink: 0;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+.student-success-collage__text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  line-height: 1.2;
+}
+
+.student-success-collage__achievement {
+  font-family: var(--medium);
+  color: $gray-text;
+  font-size: $tiny-font-size;
+  text-wrap: balance;
+  margin: 0;
+  line-height: 1.2;
+
+  &::first-letter {
+    text-transform: uppercase;
+  }
+}
+
+.student-success-collage__meta {
+  font-family: var(--light);
+  color: $gray-text-light;
+  font-size: $mini-font-size;
+  margin: 0;
+  line-height: 1.2;
+}
+
+.student-success-collage__separator {
+  margin: 0 2px;
+}
+
+.student-success-collage__field {
+  padding: 0 2px;
+  background-color: rgba($logo-blue, 0.25);
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}

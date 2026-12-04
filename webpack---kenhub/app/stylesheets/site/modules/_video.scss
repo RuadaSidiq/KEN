@@ -1,0 +1,227 @@
+@use "../variables" as *;
+
+.video-player {
+  position: relative;
+  padding-bottom: 56.16%;
+  height: 0;
+  overflow: hidden;
+  margin-bottom: 20px;
+
+  & > iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+  }
+}
+
+// Skip buttons, the speed picker and the feedback flag in one row
+.video-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 20px;
+
+  & > .video-skipper {
+    display: flex;
+    gap: 20px;
+
+    & a {
+      display: flex;
+      color: $gray-text-light;
+
+      &:hover {
+        color: $logo-blue;
+      }
+    }
+
+    svg.fa {
+      width: 18px;
+      height: 18px;
+    }
+  }
+
+  & > .video-playback-speed {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--regular);
+    font-size: $tiny-font-size;
+    line-height: 1.2;
+    color: $gray-text;
+
+    // Too narrow for the label, the five speeds and the icons in one row:
+    // the speeds get their own row and share it
+    @media #{$xs} {
+      order: 1;
+      flex-wrap: wrap;
+      width: 100%;
+
+      // Beside the label while there is room, under a long one (e.g.
+      // German) otherwise
+      .video-playback-speed__options {
+        flex: 1 0 220px;
+
+        & > button {
+          flex: 1;
+          width: auto;
+          min-width: 0;
+          padding: 4px 2px;
+        }
+      }
+    }
+  }
+
+  .video-playback-speed__options {
+    display: flex;
+    gap: 5px;
+    padding: 4px;
+    border-radius: 4px;
+    background-color: $gray-bg-light;
+
+    & > button {
+      width: 50px;
+      padding: 4px 6px;
+      border: 0;
+      border-radius: 4px;
+      background: none;
+      font-family: var(--regular);
+      font-size: $mini-font-size;
+      line-height: 1.2;
+      color: $gray-text-light;
+      cursor: pointer;
+
+      &:hover {
+        color: $logo-blue;
+      }
+
+      // _base.scss removes the outline on every focus
+      &:focus-visible {
+        outline: 2px solid $logo-blue;
+        outline-offset: 1px;
+      }
+
+      &.active {
+        background-color: $white;
+        font-family: var(--medium);
+        color: $logo-blue;
+        cursor: default;
+      }
+    }
+  }
+
+  & > .embedded-video__feedback {
+    margin-left: auto;
+  }
+}
+
+#timestamps {
+  margin-bottom: 30px;
+}
+
+.video-timestamps-headline {
+  font-size: $standard-font-size;
+  line-height: 21px;
+  margin-bottom: 30px;
+  color: $logo-blue;
+  font-weight: normal;
+  margin-top: 30px;
+}
+
+.video-timestamps {
+
+  & > table {
+    padding: 0;
+
+    & > tbody {
+      & > tr > td {
+        font-size: $tiny-font-size;
+        color: $gray-text;
+        line-height: 21px;
+        vertical-align: top;
+
+        &:first-child {
+          white-space: nowrap;
+        }
+
+        & > a {
+          color: $logo-blue;
+          text-decoration: none;
+        }
+
+        .chapter-link-wrapper {
+          display: inline-block;
+        }
+
+        & .chapter-link {
+          display: grid;
+          grid-template-columns: 46px 1fr;
+          column-gap: 4px;
+          align-items: start;
+        }
+
+        & .chapter-title {
+          color: $gray-text;
+        }
+      }
+    }
+  }
+}
+
+.videos.show {
+
+  & section {
+  margin-bottom: 40px;
+  }
+
+  & .video-timestamps {
+
+    & > h2.listing-subheadline {
+      margin-bottom: 25px;
+    }
+  }
+
+  & .video-transcript {
+    cursor: pointer;
+
+    & p {
+      font-size: 16px;
+      line-height: 24px;
+      margin-bottom: 22px;
+    }
+
+    & .full {
+      display: none;
+    }
+  }
+
+  & .open.video-transcript {
+    cursor: default;
+
+    & .full {
+      display: block;
+    }
+
+    & .short {
+      display: none;
+    }
+  }
+}
+
+.contentbox[data-media-type="videos"] {
+  & .circle {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 2;
+    background-color: rgba(#000000, 0.5);
+  }
+
+  &:hover {
+    & .contentbox-image .circle {
+      background-color: $logo-blue;
+    }
+  }
+}

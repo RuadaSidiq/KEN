@@ -1,0 +1,477 @@
+@use "../variables" as *;
+
+.modal-registration {
+  max-width: 900px;
+  width: 100%;
+  margin-left: -450px;
+  padding: 0;
+  background-color: $dark-bg-blue;
+
+  @media #{$md} {
+    top: 5px;
+    left: 0;
+    right: 0;
+    margin: 0 auto;
+    max-width: 98%;
+    padding: 0;
+  }
+
+  .modal-header {
+    display: none;
+  }
+
+  .confirm_code {
+    text-align: center;
+
+    .well {
+      border: none;
+
+      @media #{$xs} {
+        padding: 20px 10px;
+      }
+
+      > img {
+        margin-bottom: 20px;
+
+        @media #{$sm} {
+          margin-bottom: 10px;
+          width: 60px;
+          height: 60px;
+        }
+      }
+
+      > h1 {
+        margin-bottom: 15px;
+
+        @media #{$sm} {
+          font-size: $lead-font-size;
+          margin-bottom: 5px;
+        }
+      }
+
+      > p {
+        margin-bottom: 20px;
+      }
+
+      .small {
+        @media #{$sm} {
+          font-size: $tiny-font-size;
+        }
+      }
+    }
+
+    h1, p {
+      color: $white;
+    }
+
+    .pincode {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 15px;
+    }
+
+    input.pincode__input {
+      width: 100px;
+      height: auto;
+      aspect-ratio: 1 / 1;
+      text-align: center;
+      font-size: 60px;
+      line-height: 1;
+      color: $logo-blue;
+      margin: 0 10px;
+
+      @media #{$md} {
+        width: 25%;
+        max-width: 100px;
+        font-size: $header-headline-font-size;
+      }
+
+      @media #{$sm} {
+        max-width: 80px;
+      }
+
+      @media #{$xs} {
+        margin: 0 5px;
+        font-size: $lead-font-size;
+      }
+    }
+  }
+}
+
+.inline-registration {
+
+  &__container {
+    display: flex;
+    min-height: 500px;
+
+    @media #{$md} {
+      flex-direction: column;
+    }
+  }
+
+  &__left {
+    flex: 1;
+    padding: 40px;
+    color: white;
+    font-size: 16px;
+    font-family: var(--regular);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    border-radius: 4px 0 0 4px;
+
+    @media #{$md} {
+      border-radius: 4px 4px 0 0;
+      padding: 30px 20px;
+    }
+
+    & > div {
+      color: $white;
+
+      & > h2 {
+        font-family: var(--regualr);
+      }
+
+      &.reg-wall-modal {
+        padding: 0;
+      }
+
+      & ul {
+        margin: 20px auto 60px !important;
+      }
+      
+      @media #{$sm} {
+        & img {
+          width: 80px;
+          height: 80px;
+        }
+
+        & ul {
+          margin: 20px auto 20px !important;
+        }
+
+        & li + li {
+          margin-top: 15px;
+        }
+      }
+    }
+  }
+
+  &__right {
+    flex: 1;
+    padding: 40px;
+    background: $white;
+    border-radius: 0 4px 4px 0;
+    margin: 0;
+
+    @media #{$md} {
+      border-radius: 0 0 4px 4px;
+      padding: 30px 20px;
+    }
+  }
+
+  &__icon {
+    text-align: center;
+    margin-bottom: 20px;
+
+    .circle--large {
+      width: 80px;
+      height: 80px;
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 40px;
+    }
+  }
+
+  &__title {
+    font-size: 24px;
+    font-family: var(--bold);
+    margin-bottom: 15px;
+    text-align: center;
+    line-height: 1.3;
+
+    @media #{$md} {
+      font-size: 20px;
+    }
+  }
+
+  &__subtitle {
+    font-size: 16px;
+    font-family: var(--regular);
+    margin-bottom: 30px;
+    text-align: center;
+    line-height: 1.5;
+
+    @media #{$md} {
+      font-size: 14px;
+      margin-bottom: 20px;
+    }
+  }
+
+  &__form-container {
+
+    .divider {
+      height: 1px;
+      background: $gray-border;
+      margin: 20px 0;
+    }
+
+    .accept-tos {
+      font-family: var(--regular);
+      font-size: $mini-font-size;
+      line-height: 20px;
+      margin-bottom: 0;
+    }
+
+    .login-cta {
+      text-align: center;
+    }
+
+    .alert-error {
+      background-color: $red-bg-light;
+      color: $red-darkened;
+      padding: 10px 15px;
+      border-radius: 2px;
+      margin-bottom: 15px;
+      font-size: 14px;
+    }
+  }
+}
+
+.modal-registration.bounce-modal .reg-wall-modal {
+  h2 {
+    font-size: 28px;
+
+    & > span {
+      color: $white;
+    }
+  }
+
+  .description {
+    font-family: var(--light);
+  }
+
+  img {
+    height: 180px;
+    width: auto;
+  }
+
+  div {
+    font-family: var(--light);
+    color: $gray-border;
+  }
+
+  li div {
+    color: $white;
+  }
+}
+
+// Mobile registration sheet
+
+// !important to beat the trust_copy_on_articles variant, which forces the
+// banner (and its trust-copy-band) visible
+body.modal-open:has(.modal-registration--mobile) .ready-to-learn-banner {
+  display: none !important;
+}
+
+// iOS Safari tints the area behind its toolbar from fixed elements touching the
+// bottom edge, so the banner has to go for the white sheet to take over. Hidden
+// only once the sheet has slid up over it, so it doesn't visibly blink out.
+body.modal-open:has(.modal-registration--mobile) .lead-magnet-banner {
+  visibility: hidden;
+  transition: visibility 0s 0.3s;
+}
+
+// :not(.closing), as react-modal keeps .in while closing and this would otherwise
+// hold the backdrop dark until it is removed instead of fading it out
+.modal-backdrop--light.fade.in:not(.closing) {
+  background-color: rgba(0, 0, 0, 0.5);
+}
+
+.modal.modal-registration.modal-registration--mobile {
+  // fixed (rather than absolute in the backdrop) so iOS Safari picks up its
+  // white as the toolbar tint; the backdrop covers the viewport, so it sits
+  // in the same place either way
+  position: fixed;
+  top: auto;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  max-width: none;
+  max-height: 90vh;
+  margin: 0;
+  border-radius: 10px 10px 0 0;
+  background-color: $white;
+
+  &.fade {
+    transition: opacity 0.3s linear, transform 0.3s ease-out;
+    transform: translateY(100%);
+  }
+
+  &.fade.in {
+    transform: none;
+  }
+
+  &.fade.closing {
+    transform: translateY(100%);
+  }
+
+  .fa {
+    fill: currentColor;
+  }
+
+  .inline-registration {
+    position: relative;
+    padding: 20px;
+    text-wrap: pretty;
+  }
+
+  .inline-registration__close {
+    position: absolute;
+    z-index: 1;
+    top: 20px;
+    right: 20px;
+    display: flex;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: $gray-text;
+    cursor: pointer;
+
+    .fa {
+      width: 14px;
+      height: 14px;
+    }
+  }
+
+  .inline-registration__container {
+    gap: 24px;
+    min-height: 0;
+  }
+
+  .inline-registration__left,
+  .inline-registration__right {
+    padding: 0;
+    border-radius: 0;
+  }
+
+  .inline-registration__right {
+    background: none;
+  }
+
+  .reg-wall-modal--mobile {
+    padding: 0 30px 0 0;
+    text-align: left;
+
+    .modal-title {
+      margin: 0 0 5px;
+      font: 20px/1.35 var(--medium);
+      color: $gray-text;
+
+      span {
+        color: $logo-blue;
+      }
+    }
+
+    .description {
+      margin: 0;
+      font: #{$mini-font-size}/1.35 var(--light);
+      color: $gray-text-light;
+
+      strong {
+        font-family: var(--medium);
+        font-weight: normal;
+      }
+    }
+  }
+
+  .or-divider {
+    margin: 16px 0;
+
+    span {
+      padding: 0 10px;
+      color: $gray-text-light;
+    }
+  }
+
+  .new_user {
+    margin: 20px 0 0;
+
+    .control-group {
+      margin-bottom: 10px;
+    }
+
+    input {
+      width: 100%;
+      height: 44px;
+      margin: 0;
+      padding: 0 16px;
+      border: 1px solid $gray-border;
+      border-radius: 2px;
+      font: $tiny-font-size var(--regular);
+
+      &::placeholder {
+        color: $gray-text-lightest;
+      }
+    }
+
+    .ladda-button {
+      margin-top: 14px;
+    }
+
+    .btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 44px;
+      padding: 0 10px;
+      border-radius: 2px;
+      font: #{$tiny-font-size}/1 var(--medium);
+      text-transform: uppercase;
+
+      .attached {
+        display: none;
+      }
+
+      .ladda-label {
+        gap: 10px;
+      }
+
+      .fa {
+        width: 12px;
+        height: 12px;
+      }
+    }
+  }
+
+  .accept-tos {
+    margin-top: 10px;
+    line-height: 1.35;
+    color: $gray-text-lightest;
+    text-align: center;
+  }
+
+  .divider {
+    display: none;
+  }
+
+  // kept visible, as the study unit sheet can't be dismissed and this is the
+  // only way for a returning visitor to reach the login
+  .login-cta {
+    margin: 10px 0 0;
+    font: #{$mini-font-size}/1.35 var(--regular);
+    color: $gray-text-light;
+    text-align: center;
+
+    a {
+      font-family: var(--medium);
+    }
+  }
+
+  .confirm_code .well {
+    margin: 0;
+  }
+}

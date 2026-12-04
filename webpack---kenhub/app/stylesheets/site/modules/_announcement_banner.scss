@@ -1,0 +1,118 @@
+@use "../variables" as *;
+
+.announcement-banner {
+  width: 100%;
+  position: static;
+  top: 0;
+  z-index: 980;
+  padding: 15px 15px 15px 0;
+
+  // On mobile the ready-to-learn banner floats fixed near the top; without
+  // sticky positioning the announcement banner scrolls behind it.
+  @media #{$md} {
+    position: sticky;
+  }
+
+  p {
+    margin: 0;
+    font-size: 14px;
+    line-height: 16px;
+    color: $gray-text;
+    font-family: var(--regular);
+  }
+
+  a {
+    font-family: var(--medium);
+    white-space: nowrap;
+
+    & > .fa {
+      height: 12px;
+      width: 12px;
+    }
+  }
+
+  /* On md screens and smaller, stack the banner onto three lines: icon +
+     title on the first, description on the second, CTA on the last. */
+  @media #{$md} {
+    p {
+      font-size: 12px;
+      line-height: 14px;
+
+      strong,
+      a {
+        display: block;
+      }
+    }
+  }
+}
+
+/* Server-rendered visible so it lands in the first paint (avoids CLS from
+   DismissableController publishing --announcement-offset after connect). A
+   blocking inline script hides the banner before paint for users who
+   already dismissed it in a prior session. */
+.announcement-banner[hidden] {
+  display: none;
+}
+
+.announcement-banner:not([hidden]) {
+  display: block;
+}
+
+/* Must come after the :not([hidden]) rule above — same specificity, so
+   source order decides. Wins for dismissed users during the window
+   before Stimulus adds the `hidden` attribute. */
+.announcement-banner-dismissed .announcement-banner {
+  display: none;
+}
+
+.announcement-banner--blue {
+  background: $logo-blue-bg;
+
+  p .fa, p a {
+    color: $logo-blue;
+  }
+}
+
+.announcement-banner--green {
+  background: $green-bg-light;
+
+  p .fa, p a {
+    color: $green-darkened;
+  }
+}
+
+.announcement-banner--red {
+  background: $red-bg-light;
+
+  p .fa, p a {
+    color: $red-darkened;
+  }
+}
+
+.announcement-banner--yellow {
+  background: $light-yellow;
+
+  p .fa, p a {
+    color: $yellow-text;
+  }
+}
+
+.announcement-banner--gray {
+  background: $gray-bg;
+
+  p .fa, p a {
+    color: $gray-text;
+  }
+}
+
+.announcement-banner__dismiss {
+  position: absolute;
+  right: 10px;
+  top: 12px;
+  background: none;
+  border: 0;
+  padding: 4px;
+  color: $gray-text-light;
+  cursor: pointer;
+  height: 22px;
+}

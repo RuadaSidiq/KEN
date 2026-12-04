@@ -1,0 +1,102 @@
+@use "../variables" as *;
+
+// One choice from a group: a grey track with the chosen option in white and
+// a blue border. Large options carry an icon, an option may bring its own
+// accent colour for the border.
+$segmented-control-track: #f2f4f6;
+$segmented-control-text: #6b7578;
+
+.segmented-control {
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 12px;
+  background-color: $segmented-control-track;
+
+  &__option {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-width: 0;
+    min-height: 44px;
+    padding: 4px 8px;
+    border: 2px solid transparent;
+    border-radius: 9px;
+    background-color: transparent;
+    font-family: var(--medium);
+    font-size: 15px;
+    line-height: 20px;
+    color: $segmented-control-text;
+    cursor: pointer;
+    transition: background-color .2s ease-out, border-color .2s ease-out, color .2s ease-out;
+
+    &:hover:not(:disabled, .segmented-control__option--selected) {
+      background-color: rgba($white, .6);
+      color: $dark-bg-blue;
+    }
+
+    &:focus-visible {
+      outline: 2px solid $dark-bg-blue;
+      outline-offset: 2px;
+    }
+
+    &:disabled {
+      cursor: default;
+      opacity: .6;
+    }
+
+    &--selected {
+      border-color: $logo-blue;
+      background-color: $white;
+      color: $dark-bg-blue;
+    }
+
+    // an accent colour for an option's selected border
+    &--gold.segmented-control__option--selected {
+      border-color: $gold;
+    }
+
+    @media #{$xs} {
+      font-size: 14px;
+      line-height: 18px;
+    }
+  }
+
+  &__label {
+    // longer labels (es, pt, fr) take two even lines
+    text-wrap: balance;
+  }
+
+  &__icon {
+    flex-shrink: 0;
+    width: 24px;
+    height: 24px;
+  }
+
+  &--large &__option {
+    gap: 12px;
+    min-height: 64px;
+    padding: 8px 12px;
+    font-size: 16px;
+
+    @media #{$xs} {
+      gap: 8px;
+      min-height: 56px;
+      padding: 8px;
+      font-size: 14px;
+    }
+  }
+
+  &--large &__icon {
+    width: 32px;
+    height: 32px;
+
+    @media #{$xs} {
+      width: 28px;
+      height: 28px;
+    }
+  }
+}

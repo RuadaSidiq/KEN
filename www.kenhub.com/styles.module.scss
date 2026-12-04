@@ -1,0 +1,14 @@
+div.pinCodeContainer {
+  display: flex;
+  align-items: center;
+}
+
+:export {
+  inputBorderColorCssVar: --ripc-input-border-color;
+  inputFocusBorderColorCssVar: --ripc-focus-input-border-color;
+  inputFocusBackgroundColorCssVar: --ripc-focus-input-background-color;
+  inputErrorBorderColorCssVar: --ripc-error-input-border-color;
+  inputErrorBackgroundColorCssVar: --ripc-error-input-background-color;
+  inputValidBorderColorCssVar: --ripc-valid-input-border-color;
+  inputValidBackgroundColorCssVar: --ripc-valid-input-background-color;
+}

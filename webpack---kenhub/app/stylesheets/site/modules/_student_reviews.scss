@@ -1,0 +1,142 @@
+@use "../variables" as *;
+
+.student-reviews {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-bottom: 90px;
+
+  @media #{$md} {
+    margin-bottom: 50px;
+  }
+
+  @media #{$sm} {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @media #{$xs} {
+    grid-template-columns: 1fr;
+  }
+
+  & .card {
+    background-color: $white;
+    border: 1px solid $gray-border;
+    border-radius: 3px;
+    overflow: hidden;
+    color: $gray-text;
+    display: flex;
+    flex-direction: column;
+
+    & .content {
+      padding: 20px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    & .text {
+      flex: 1;
+      font-size: $tiny-font-size;
+      line-height: 1.5;
+      overflow: hidden;
+      display: -webkit-box;
+      -webkit-line-clamp: 9;
+      -webkit-box-orient: vertical;
+
+      & p {
+        margin: 0;
+        font-size: $tiny-font-size;
+        line-height: 1.5;
+
+        + p {
+          margin-top: 10px;
+        }
+
+        &:first-child::before {
+          content: "“";
+        }
+
+        &:last-child::after {
+          content: "”";
+        }
+      }
+    }
+
+    & .read-less-link {
+      display: none;
+    }
+
+    & .text-container {
+      margin-bottom: 20px;
+
+      &.open {
+        & .text {
+          display: block;
+        }
+
+        & .read-less-link {
+          display: block;
+          margin-top: 5px;
+          font-weight: bold;
+          cursor: pointer;
+          font-size: $tiny-font-size;
+          color: $gray-text;
+          text-decoration: underline;
+        }
+      }
+    }
+
+    & .read-more-link {
+      display: none;
+    }
+
+    & .read-more-link.show {
+      display: inline-block;
+      font-weight: bold;
+      cursor: pointer;
+      font-size: $tiny-font-size;
+      color: $gray-text;
+      text-decoration: underline;
+    }
+
+    & .info {
+      margin-top: auto;
+    }
+
+    & .name {
+      font-family: var(--medium);
+      font-size: $tiny-font-size;
+      margin-top: auto;
+    }
+
+    & .meta {
+      font-family: var(--light);
+      font-size: $mini-font-size;
+    }
+
+    & .stars {
+      color: $gold;
+      margin-top: 8px;
+    }
+
+    & .image {
+      width: 100%;
+      aspect-ratio: 1;
+      position: relative;
+
+      & img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+      }
+
+      & .badge {
+        position: absolute;
+        bottom: 20px;
+        right: 20px;
+        font-size: $mini-font-size;
+      }
+    }
+  }
+}

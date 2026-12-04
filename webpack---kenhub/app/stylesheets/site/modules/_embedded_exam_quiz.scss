@@ -1,0 +1,248 @@
+@use "../variables" as *;
+
+.embedded-exam-quiz {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 20px;
+  padding: 30px 20px;
+  background: linear-gradient(to bottom, $gold-bg-lighter 0%, $white 100%);
+  border-radius: 4px;
+  overflow: hidden;
+  font-family: var(--regular);
+  color: $gray-text;
+  isolation: isolate;
+
+  &--incomplete {
+    border: 1px solid $gray-border;
+  }
+
+  &--complete {
+    border: 1px solid $gold;
+  }
+
+  &__gear {
+    background: none;
+    border: none;
+    color: #676F77;
+    cursor: pointer;
+    position: absolute;
+    right: 20px;
+    top: 15px;
+    height: 30px;
+    width: 30px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 10;
+
+    &:hover {
+      opacity: 0.85;
+    }
+
+    & .fa {
+      width: 16px;
+      height: 16px;
+    }
+  }
+
+  .btn.btn-primary {
+    width: 100%;
+    background-color: $gold;
+    height: auto;
+    min-height: 45px;
+    padding: 5px 10px;
+
+    &:hover {
+      background-color: $gold-darkened;
+    }
+
+    &:disabled {
+      background-color: $gray-text-light;
+    }
+
+    .fa {
+      margin-top: -1px;
+      font-size: 12px;
+    }
+
+    .number {
+      font-family: var(--regular);
+      font-size: 12px;
+      color: rgba($white, .75);
+      text-transform: none;
+      white-space: nowrap;
+    }
+  }
+
+  .learn-more-card .btn.btn-primary {
+    background-color: $logo-blue;
+
+    &:hover {
+      background-color: $logo-blue-darkened;
+    }
+  }
+
+  &__stack {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+
+    & > h3 {
+      margin: 0;
+      color: $gold;
+      font-size: 24px;
+      line-height: 36px;
+      text-align: center;
+      font-family: var(--light);
+    }
+
+    & > p {
+      margin: 0;
+      font-size: 16px;
+      color: $gray-text;
+      line-height: 24px;
+      text-align: center;
+      font-family: var(--light);
+    }
+  }
+
+  &__cta {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background-color: $gold;
+    color: $white;
+    border: 0;
+    border-radius: 2px;
+    padding: 15px 20px;
+    cursor: pointer;
+    font-family: var(--medium);
+    text-transform: uppercase;
+
+    &:hover:not(:disabled) {
+      background-color: $gold-darkened;
+    }
+
+    &:disabled {
+      cursor: not-allowed;
+      opacity: 0.6;
+    }
+  }
+
+  &__cta-label {
+    font-family: var(--medium);
+    font-size: $tiny-font-size;
+    line-height: 14px;
+    text-transform: uppercase;
+  }
+
+  &__cta-icon.fa {
+    width: 12px;
+    height: 12px;
+    color: $white;
+    margin-top: -5px;
+  }
+
+  &__cta-questions {
+    font-family: var(--regular);
+    font-size: $mini-font-size;
+    line-height: 14px;
+    color: rgba(255, 255, 255, 0.75);
+    text-transform: lowercase;
+  }
+
+  &__confetti {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    overflow: hidden;
+  }
+
+  &__confetti-shard {
+    position: absolute;
+    width: 16px;
+    height: 6px;
+    background-color: $gold;
+    transform-origin: center center;
+  }
+
+  &__session-stats {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    z-index: 2;
+  }
+
+  &__session-stats-item {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 15px 40px 15px 15px;
+    background-color: $white;
+    border: 1px solid $gray-border;
+    border-radius: 3px;
+  }
+
+  &__session-stats-label {
+    font-family: var(--regular);
+    font-size: $tiny-font-size;
+    line-height: 1.5;
+    color: $gray-text;
+
+    & > strong {
+      font-family: var(--medium);
+    }
+
+    & > span {
+      color: $red;
+
+      &.passed {
+        color: $green;
+      }
+    }
+  }
+
+  &__session-stats-missing {
+    font-family: var(--regular);
+    font-size: $mini-font-size;
+    line-height: 1.5;
+    color: $gray-text-lightest;
+  }
+
+  &__session-stats-info {
+    position: absolute;
+    top: 50%;
+    right: 5px;
+    transform: translateY(-50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: none;
+    border: 0;
+    padding: 10px;
+    cursor: pointer;
+    color: $gray-text-light;
+    z-index: 10;
+
+    &:hover {
+      opacity: 0.85;
+    }
+
+    & .fa {
+      width: 16px;
+      height: 16px;
+    }
+  }
+}

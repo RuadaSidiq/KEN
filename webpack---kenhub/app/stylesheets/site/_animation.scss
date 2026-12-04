@@ -1,0 +1,222 @@
+@use "variables" as *;
+
+@keyframes fade_in {
+  0% {
+    opacity: 0;
+  }
+
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes expandHeight {
+  0% {
+    max-height: 115px;
+    opacity: 0;
+  }
+
+  100% {
+    max-height: 1000px;
+    opacity: 1;
+  }
+}
+
+// Star Background animations
+
+.star-bg--gold .star-bg path {
+  fill: $gold-bg-light;
+}
+
+.star-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+
+  & > svg {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .star {
+    animation-timing-function: ease-in-out;
+    animation-iteration-count: infinite;
+    animation-direction: alternate;
+  }
+
+  .star-1 {
+    animation-name: star;
+    animation-duration: 2s;
+    animation-delay: 1s;
+  }
+
+  .star-2 {
+    animation-name: star;
+    animation-duration: 3s;
+    animation-delay: 2s;
+  }
+
+  .star-3 {
+    animation-name: star;
+    animation-duration: 2s;
+  }
+}
+
+@keyframes star {
+  to {
+    zoom: 10%;
+    opacity: 0;
+  }
+
+  from {
+    zoom: 100%;
+    opacity: 1;
+  }
+}
+
+// Gold shimmer
+
+@keyframes shimmer {
+  10% {
+    -webkit-mask-position: right;
+  }
+  10%,
+  100% {
+    -webkit-mask-position: left;
+  }
+}
+
+// Remove list item
+
+@keyframes removeListItem {
+  0% {
+    max-height: 115px;
+    opacity: 1;
+    background-color: transparent;
+    transform: translate(0, 0) scale(1);
+  }
+
+  10% {
+    background-color: $logo-blue-bg;
+  }
+
+  100% {
+    transform: translate(var(--dx), var(--dy)) scale(0);
+    opacity: 0;
+    padding: 0;
+    max-height: 0;
+    background-color: $logo-blue-bg;
+  }
+}
+
+// Sparkles
+
+.sparkles-root {
+  position: relative;
+  display: inline-block;
+}
+
+.sparkle-wrapper {
+  position: absolute;
+  display: block;
+  animation: comeInOut 700ms forwards;
+  z-index: 2;
+}
+
+.sparkle-svg {
+  display: block;
+  animation: spin 1000ms linear;
+}
+
+.sparkles-child {
+  position: relative;
+  z-index: 1;
+}
+
+@keyframes comeInOut {
+  0% {
+    transform: scale(0);
+  }
+  50% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(0);
+  }
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(180deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sparkle-wrapper,
+  .sparkle-svg {
+    animation: none !important;
+  }
+}
+
+// Confetti
+
+.confetti-root {
+  position: relative;
+  display: inline-block;
+}
+
+.confetti-layer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.confetti-piece {
+  position: absolute;
+  top: -10%;
+  left: var(--confetti-x-pos, 50%);
+  width: 24px;
+  height: 8px;
+  background: var(--confetti-color, #ffc026);
+  opacity: 0.95;
+  transform: rotate(var(--confetti-start-rotation, 0deg));
+  animation: confetti-fall-top var(--confetti-duration, 6s) linear var(--confetti-delay, 0s) var(--confetti-iterations, 1) forwards;
+  will-change: top, transform;
+  border-radius: 2px;
+}
+
+@keyframes confetti-fall-top {
+  0% {
+    top: -10%;
+    transform: rotate(var(--confetti-start-rotation, 0deg)) rotateY(-90deg);
+  }
+  100% {
+    top: 110%;
+    transform: rotate(var(--confetti-end-rotation, 360deg)) rotateY(180deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .confetti-piece {
+    animation: none;
+  }
+}
+
+// Loading bar
+
+@keyframes loadingGradient {
+  0% {
+    background-position: 0px 0;
+  }
+  100% {
+    background-position: 100em 0;
+  }
+}

@@ -1,0 +1,1493 @@
+@use "../variables" as *;
+
+.profile-setup {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+
+  @media #{$md} {
+    flex-direction: column;
+  }
+
+  label {
+    cursor: pointer;
+  }
+
+  input[type="radio"]:checked + label {
+    cursor: pointer;
+  }
+
+  .sd-root-modern {
+    background-color: inherit;
+    max-width: $max-width;
+    margin: 0 auto;
+
+    .sd-body__page {
+      text-align: center;
+
+      @media #{$sm} {
+        text-align: left;
+      }
+    }
+
+    .sd-footer {
+      padding-left: 0 !important;
+      padding-right: 0 !important;
+    }
+  }
+
+  .setup-topbar {
+    background-color: $dark-bg-blue;
+    padding: 20px 80px;
+    display: flex;
+    align-items: center;
+
+    @media #{$md} {
+      padding: 15px 30px;
+    }
+
+    @media #{$sm} {
+      padding: 10px 15px;
+    }
+  }
+
+  .setup-survey {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .setup-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    background-color: $gray-bg-light;
+    padding: 0;
+
+    &__topbar {
+      background-color: $dark-bg-blue;
+      padding: 20px 80px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      min-height: 80px;
+
+      @media #{$md} {
+        padding: 15px 30px;
+        min-height: 70px;
+        gap: 15px;
+      }
+
+      @media #{$sm} {
+        padding: 10px 15px;
+        min-height: 60px;
+        gap: 10px;
+        overflow: hidden;
+      }
+
+      .hide-md {
+        position: absolute;
+        top: 0;
+        left: 80px;
+        z-index: 2;
+
+        @media #{$md} {
+          left: 30px;
+        }
+
+        @media #{$sm} {
+          left: 15px;
+        }
+
+        img, svg {
+          display: block;
+          margin-bottom: -40px;
+          max-width: 100px;
+          border-bottom-right-radius: 4px;
+          border-bottom-left-radius: 4px;
+
+          @media #{$md} {
+            margin-bottom: -30px;
+            max-width: 80px;
+          }
+
+          @media #{$sm} {
+            margin-bottom: -15px;
+            max-width: 60px;
+          }
+        }
+      }
+
+      .hide-lg {
+        padding: 12px;
+        margin-left: -12px;
+
+        img, svg {
+          display: block;
+          max-width: 60px;
+          border-radius: 2px;
+        }
+      }
+    }
+
+    &__progress {
+      flex: 1;
+      text-align: center;
+      max-width: 350px;
+      margin-left: auto;
+
+      @media #{$sm} {
+        max-width: 750px;
+        margin-left: 0;
+      }
+
+      .sd-progress {
+        background-color: $white;
+        margin: 0;
+        border-radius: 4px;
+        overflow: hidden;
+        width: 100%;
+        height: 6px !important;
+        min-height: 6px !important;
+      }
+
+      // moved out of the survey root, so no SurveyJS theme colour reaches it
+      .sd-progress__bar {
+        background-color: #19b394;
+        height: 6px !important;
+        min-height: 6px !important;
+        max-height: 6px !important;
+        line-height: 6px !important;
+        box-sizing: border-box !important;
+        padding: 0 !important;
+        border: 0 !important;
+      }
+    }
+
+    .setup-survey {
+      flex: 1;
+      padding: 0 80px 50px;
+
+      @media #{$md} {
+        padding: 0 30px 30px;
+      }
+
+      @media #{$sm} {
+        padding: 0 15px 15px;
+
+        &:has(.setup--confirmation-page) {
+         padding: 0 0 15px;
+        }
+      }
+    }
+
+    .sd-root-modern .sd-progress {
+      display: none;
+    }
+  }
+  // PROFILE SETUP ANIMATIONS
+
+  // Variables
+  $setup-height: 500px;
+  $circle-size: 400px;
+  $card-width: 150px;
+  $character-size: 500px;
+  $split-ratio: 0.7;
+
+  $character-clip-top: ($character-size * $split-ratio) - 1px;
+  $character-clip-bottom: ($character-size * (1 - $split-ratio));
+
+  $card-anim-duration: 0.9s;
+  $card-anim-delay: 0.2s;
+
+  $character-anim-duration: 0.9s;
+  $character-anim-delay: 0.2s;
+
+  $circle-anim-duration: 0.5s;
+  $circle-anim-delay: 0s;
+
+  $bounce-easing: linear(
+    0, 0.009 0.7%, 0.038 1.5%, 0.156 3.2%, 0.788 9.1%,
+    1.017 11.7%, 1.164 14.3%, 1.206 15.6%, 1.228 16.9%,
+    1.232 18.5%, 1.214 20.2%, 1.004 29.2%, 0.965 31.9%,
+    0.947 34.7%, 0.95 38.2%, 0.999 47.1%, 1.012 52.4%,
+    0.997 69.9%, 1
+  );
+
+  $card-translate-y-start: 20px;
+
+  $card-top-right-x-end: 170px;
+  $card-top-right-y-end: -60px;
+  $card-top-right-rotate: -18deg;
+
+  $card-middle-right-x-end: 220px;
+  $card-middle-right-y-end: 115px;
+  $card-middle-right-rotate: 5deg;
+
+  $card-bottom-right-x-end: 180px;
+  $card-bottom-right-y-end: 270px;
+  $card-bottom-right-rotate: 15deg;
+
+  $cards-bottom-offset: $circle-size;
+
+  $character-bottom-offset: -15px;
+  $character-static-offset-y: 40px;
+  $character-translate-y-start: 80px;
+
+  // Styles
+
+  .setup-animation {
+    --setup-circle-color: #FDE6EE;
+    position: relative;
+    width: 90%;
+    height: $setup-height;
+    cursor: pointer;
+
+    & .cards {
+      position: absolute;
+      bottom: $cards-bottom-offset;
+      left: 50%;
+      width: 0;
+      height: 0;
+      z-index: 0;
+    }
+
+    & .card {
+      position: absolute;
+      width: $card-width;
+      opacity: 0;
+      transform: translate(-50%, $card-translate-y-start) rotate(0deg);
+      animation-duration: $card-anim-duration;
+      animation-timing-function: $bounce-easing;
+      animation-delay: $card-anim-delay;
+      animation-fill-mode: forwards;
+      border-radius: 4px;
+    }
+
+    & .card-top-right {
+      animation-name: cardTopRight;
+    }
+
+    & .card-middle-right {
+      animation-name: cardMiddleRight;
+      width: calc(#{$card-width} - 20px);
+    }
+
+    & .card-bottom-right {
+      animation-name: cardBottomRight;
+      width: calc(#{$card-width} - 40px);
+    }
+  }
+
+  .circle-mask {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: $circle-size;
+    height: $circle-size;
+    transform: translateX(-50%);
+    overflow: hidden;
+    border-radius: 50%;
+    pointer-events: none;
+  }
+
+  .grow-circle {
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    animation-name: growCircle;
+    animation-duration: $circle-anim-duration;
+    animation-timing-function: ease-in-out;
+    animation-delay: $circle-anim-delay;
+    animation-fill-mode: forwards;
+    background: var(--setup-circle-color);
+  }
+
+  .character {
+    position: absolute;
+    bottom: $character-bottom-offset;
+    left: 50%;
+    width: $character-size;
+    transform: translate(-50%, $character-static-offset-y);
+    opacity: 0;
+    animation-name: characterPop;
+    animation-duration: $character-anim-duration;
+    animation-timing-function: $bounce-easing;
+    animation-delay: $character-anim-delay;
+    animation-fill-mode: forwards;
+  }
+
+  .character--behind {
+    clip-path: inset($character-clip-top 0 0 0);
+    z-index: 1;
+  }
+
+  .character--top {
+    clip-path: inset(0 0 $character-clip-bottom 0);
+    z-index: 2;
+    pointer-events: none;
+  }
+
+  @keyframes cardTopRight {
+    0% {
+      opacity: 0;
+      transform: translate(-50%, $card-translate-y-start) rotate(0deg);
+    }
+    100% {
+      opacity: 1;
+      transform: translate(
+        $card-top-right-x-end,
+        $card-top-right-y-end
+      ) rotate($card-top-right-rotate);
+    }
+  }
+
+  @keyframes cardMiddleRight {
+    0% {
+      opacity: 0;
+      transform: translate(-50%, $card-translate-y-start) rotate(0deg);
+    }
+    100% {
+      opacity: 1;
+      transform: translate(
+        $card-middle-right-x-end,
+        $card-middle-right-y-end
+      ) rotate($card-middle-right-rotate);
+    }
+  }
+
+  @keyframes cardBottomRight {
+    0% {
+      opacity: 0;
+      transform: translate(-50%, $card-translate-y-start) rotate(0deg);
+    }
+    100% {
+      opacity: 1;
+      transform: translate(
+        $card-bottom-right-x-end,
+        $card-bottom-right-y-end
+      ) rotate($card-bottom-right-rotate);
+    }
+  }
+
+  @keyframes characterPop {
+    0% {
+      transform: translate(-50%, $character-translate-y-start);
+      opacity: 0;
+    }
+    100% {
+      transform: translate(-50%, 0px);
+      opacity: 1;
+    }
+  }
+
+  @keyframes growCircle {
+    0% {
+      width: 0;
+      height: 0;
+    }
+    100% {
+      width: $circle-size;
+      height: $circle-size;
+    }
+  }
+
+  .setup-animation {
+    @media #{$sm} {
+      height: calc(#{$setup-height} / 2);
+
+      .cards {
+        bottom: calc(#{$cards-bottom-offset} / 2);
+      }
+
+      .card {
+        width: calc(#{$card-width} / 2);
+        transform: translate(-50%, calc(#{$card-translate-y-start} / 2)) rotate(0deg);
+      }
+
+      .card-middle-right {
+        width: calc((#{$card-width} / 2) - 20px);
+      }
+
+      .card-bottom-right {
+        width: calc((#{$card-width} / 2) - 30px);
+      }
+
+      .circle-mask {
+        width: calc(#{$circle-size} / 2);
+        height: calc(#{$circle-size} / 2);
+      }
+
+      .character {
+        bottom: calc(#{$character-bottom-offset} / 2);
+        width: calc(#{$character-size} / 2);
+        transform: translate(-50%, calc(#{$character-static-offset-y} / 2));
+      }
+
+      .character--behind {
+        clip-path: inset(calc(#{$character-clip-top} / 2) 0 0 0);
+      }
+
+      .character--top {
+        clip-path: inset(0 0 calc(#{$character-clip-bottom} / 2) 0);
+      }
+
+      @keyframes cardTopRight {
+        0% {
+          opacity: 0;
+          transform: translate(
+            -50%,
+            calc(#{$card-translate-y-start} / 2)
+          ) rotate(0deg);
+        }
+        100% {
+          opacity: 1;
+          transform: translate(
+            calc(#{$card-top-right-x-end} / 2),
+            calc(#{$card-top-right-y-end} / 2)
+          ) rotate($card-top-right-rotate);
+        }
+      }
+
+      @keyframes cardMiddleRight {
+        0% {
+          opacity: 0;
+          transform: translate(
+            -50%,
+            calc(#{$card-translate-y-start} / 2)
+          ) rotate(0deg);
+        }
+        100% {
+          opacity: 1;
+          transform: translate(
+            calc(#{$card-middle-right-x-end} / 2),
+            calc(#{$card-middle-right-y-end} / 2)
+          ) rotate($card-middle-right-rotate);
+        }
+      }
+
+      @keyframes cardBottomRight {
+        0% {
+          opacity: 0;
+          transform: translate(
+            -50%,
+            calc(#{$card-translate-y-start} / 2)
+          ) rotate(0deg);
+        }
+        100% {
+          opacity: 1;
+          transform: translate(
+            calc(#{$card-bottom-right-x-end} / 2),
+            calc(#{$card-bottom-right-y-end} / 2)
+          ) rotate($card-bottom-right-rotate);
+        }
+      }
+
+      @keyframes characterPop {
+        0% {
+          transform: translate(-50%, calc(#{$character-translate-y-start} / 2));
+          opacity: 0;
+        }
+        100% {
+          transform: translate(-50%, 0px);
+          opacity: 1;
+        }
+      }
+
+      @keyframes growCircle {
+        0% {
+          width: 0;
+          height: 0;
+        }
+        100% {
+          width: calc(#{$circle-size} / 2);
+          height: calc(#{$circle-size} / 2);
+        }
+      }
+    }
+  }
+}
+
+.sd-root-modern {
+  --sjs2-typography-font-family-text: var(--regular);
+  --sjs2-color-utility-surface-survey: transparent;
+  --sjs2-layout-component-page-header-padding-top: 0;
+  --sjs2-layout-component-page-header-padding-bottom: 0;
+  --sjs2-layout-component-page-header-padding-horizontal: 0;
+  --sjs2-layout-component-page-content-area-gap-horizontal: 0;
+  --sjs2-layout-component-page-content-area-padding-top: 0;
+  --sjs2-layout-component-page-content-area-padding-bottom: 0;
+  --sjs2-layout-component-page-content-area-padding-horizontal: 0;
+  --sjs2-layout-component-page-header-gap-vertical: 0;
+  --sjs2-layout-component-page-box-gap-vertical: 24px;
+  --sjs2-layout-component-panel-simple-content-area-padding-top: 0;
+  --sjs2-layout-component-panel-simple-content-area-padding-bottom: 0;
+  --sjs2-layout-component-panel-simple-content-area-padding-horizontal: 0;
+  --sjs2-layout-component-survey-box-gap-vertical: 0;
+  --sjs2-layout-component-survey-footer-padding-top: 0;
+  --sjs2-layout-component-survey-footer-padding-bottom: 0;
+  --sjs2-layout-component-survey-footer-padding-horizontal: 0;
+
+  .sd-container-modern {
+    --sd-base-padding: 0;
+    --sd-base-vertical-padding: 0;
+  }
+
+  .sd-container-modern,
+  .sd-body,
+  &,
+  form {
+    height: 100%;
+    margin: 0;
+  }
+
+  .sd-body {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+    @media #{$md} {
+      justify-content: unset;
+    }
+  }
+
+  .sd-error {
+    margin-bottom: 10px !important;
+    margin-left: 0;
+    width: 100%;
+  }
+
+  .sd-progress__bar {
+    background-color: $green;
+    transition: width .45s ease;
+    height: 6px !important;
+  }
+
+  .sd-progress__text {
+    display: none;
+  }
+
+  .sd-page__title {
+    color: $logo-blue;
+    font-weight: normal;
+    font-size: 24px;
+    line-height: 1.33;
+    margin-bottom: 4px;
+
+    @media #{$sm} {
+      text-wrap: balance;
+      line-height: 1.3;
+      font-size: $small-font-size;
+    }
+  }
+
+  .sd-completedpage {
+    background-color: transparent !important;
+  }
+
+  .sd-description {
+    font-family: var(--regular);
+    color: $gray-text-light;
+    margin-bottom: 7px;
+    line-height: inherit;
+
+    @media #{$sm} {
+      font-size: $tiny-font-size;
+    }
+  }
+
+  .sd-description.sd-question__description {
+    margin-bottom: 10px;
+    font-family: var(--light-italic);
+  }
+
+  .sd-body__page {
+    padding: 28px 0 10px 0;
+    margin: 0;
+    min-width: 0;
+
+    @media #{$sm} {
+      flex: 1;
+    }
+
+    // v3 wraps text inputs and comments in a padded, tinted box
+    .sd-formbox,
+    .sd-comment {
+      position: relative;
+      padding: 0;
+      background: none;
+      border-radius: 0;
+
+      &,
+      &:focus-within {
+        box-shadow: none;
+      }
+    }
+
+    .sd-formbox__input,
+    .sd-comment__input,
+    .sd-dropdown {
+      background-color: $white;
+      font-family: var(--regular);
+
+      &,
+      &:focus {
+        box-shadow: none;
+      }
+    }
+
+    .sd-formbox__input {
+      width: 100%;
+      padding-right: 64px;
+    }
+
+    .sd-formbox__group {
+      position: absolute;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      display: flex;
+      align-items: center;
+    }
+
+    // a suggestion to type over, so it has to read lighter than an answer
+    .sd-formbox__input::placeholder {
+      color: $gray-text-lightest;
+      font-family: var(--light);
+    }
+
+    .sd-comment__input {
+      border: 1px solid $gray-border;
+      border-radius: 2px;
+      height: 48px;
+      padding: 12px 16px;
+      margin-top: 0;
+
+      &:focus {
+        border-color: $green;
+      }
+    }
+
+    .sd-comment__grip {
+      display: none;
+    }
+  }
+
+  .sd-html {
+    height: 100%;
+    overflow: hidden;
+  }
+
+  .sd-element {
+    height: 100%;
+  }
+
+  .sd-element__content {
+    height: 100%;
+  }
+
+  .sd-question__header {
+    display: none;
+  }
+
+  .sd-question__title {
+    display: none;
+  }
+
+  .sd-selectbase {
+    border: 0;
+    padding: 0;
+  }
+
+  .sd-element--with-frame {
+    box-shadow: inherit;
+    background-color: inherit;
+    padding: 0;
+  }
+
+  .sd-body--static {
+    max-width: inherit;
+    padding: 48px 0 64px;
+  }
+
+  &--mobile .sd-body.sd-body--responsive,
+  &--mobile .sd-body.sd-body--static {
+    padding: 0;
+  }
+
+  .sd-selectbase__label, .sd-dropdown {
+    width: 100%;
+    background: $white;
+    border: 1px solid $gray-border;
+    border-radius: 2px;
+    min-height: 46px;
+    padding: 10px;
+    display: flex;
+    margin: 0;
+    align-items: center;
+    transition-property: background-color, border;
+    transition-duration: .45s;
+    transition-timing-function: ease;
+
+    &:focus-within {
+      background: $white;
+      border: 1px solid $green;
+      border-radius: 2px;
+    }
+  }
+
+  // the height v2 gave it
+  .sd-dropdown {
+    min-height: 61px;
+  }
+
+  .sd-dropdown__filter-string-input {
+    background-color: inherit;
+    border: inherit;
+    border-radius: inherit;
+    padding: inherit;
+    height: inherit;
+  }
+
+  .sd-selectbase__label:hover,
+  .sd-radio--checked .sd-selectbase__label {
+    border-color: $green;
+  }
+
+  .sd-item__control:focus + .sd-item__decorator,
+  .sd-item--allowhover .sd-selectbase__label:hover .sd-item__decorator {
+    box-shadow: none;
+    border-color: $green;
+    background-color: $white;
+  }
+
+  .sd-selectbase__item {
+
+    &:hover:not(.sd-radio--checked) .sd-selectbase__label,
+    &:focus:not(.sd-radio--checked) .sd-selectbase__label {
+      cursor: pointer;
+    }
+  }
+
+  .sd-item {
+    padding-top: 0;
+    padding-bottom: 9px;
+  }
+
+  .sd-item__control-label {
+    font-family: var(--regular);
+    color: $gray-text-light;
+    top: 0;
+  }
+
+  // the checkmark is inline content, so the line box decides where it sits
+  .sd-item__decorator,
+  .sd-imagepicker__check-decorator {
+    font-size: 14px;
+    line-height: 14px;
+  }
+
+  .sd-item__decorator {
+    position: relative;
+    box-shadow: none;
+  }
+
+  // our own checkmark replaces it, see input[type="radio"] + span
+  .sd-item__svg {
+    display: none;
+  }
+
+  .sd-question .sd-q-col-1 {
+    padding-right: 0;
+  }
+
+  .sd-row {
+    margin-top: 0;
+    height: 100%;
+
+    > div {
+      min-width: 0 !important; // Overwrites inline plugin style
+    }
+  }
+
+  .sd-footer {
+    display: flex;
+    justify-content: space-between;
+    padding: 0;
+
+    // Next, Preview and Complete get btn-primary through the survey's css prop
+    .sd-action-bar__item:has(.btn-primary) {
+      margin-left: auto;
+
+      .btn {
+        margin-right: 0;
+      }
+    }
+
+    .sd-action-bar__item,
+    .sd-action {
+      flex-grow: unset;
+    }
+
+    @media #{$sm} {
+      margin-top: auto;
+    }
+  }
+
+  // v3 stretches the buttons across the footer on mobile
+  &.sd-root-modern--mobile .sd-body__navigation {
+    .sd-action-bar__item:not(.sd-action-bar__item--hidden),
+    .sd-action {
+      flex-grow: 0;
+    }
+  }
+
+  .sd-body__navigation .sd-action {
+    padding: 0px 20px;
+    flex-grow: 0;
+    margin-right: 0;
+    font-size: 16px;
+    line-height: 24px;
+
+    &,
+    &:hover,
+    &:focus {
+      box-shadow: none;
+    }
+  }
+
+  // the button's look comes from our .btn classes, not the v3 label
+  .sd-body__navigation .sd-action__title {
+    padding: 0;
+    font: inherit;
+    color: inherit;
+  }
+
+  input[type="radio"] + span {
+    background: $white;
+    border: 1px solid $gray-border;
+    border-radius: 4px;
+    width: 24px;
+    height: 24px;
+    margin: 0 5px 0 0;
+    left: 0;
+
+    &::before {
+      content: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 448 512' fill='%23ffffff'%3E%3Cpath d='M438.6 105.4c12.5 12.5 12.5 32.8 0 45.3l-256 256c-12.5 12.5-32.8 12.5-45.3 0l-128-128c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0L160 338.7 393.4 105.4c12.5-12.5 32.8-12.5 45.3 0z'/%3E%3C/svg%3E");
+      display: block;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 12px;
+      height: 12px;
+      opacity: 0;
+      transition: opacity .25s ease;
+    }
+
+    &::after {
+      display: none;
+    }
+  }
+
+  input[type="radio"]:checked + span {
+    background: $green;
+    border-color: $green;
+    position: relative;
+
+    &::before {
+      opacity: 1;
+    }
+  }
+
+  .sd-question__erbox {
+    background-color: rgba($red, .1);
+    color: $red;
+    font-size: $tiny-font-size;
+    padding: 15px;
+    margin-bottom: 10px;
+  }
+
+  .sd-imagepicker {
+    gap: 20px;
+
+    // Profile setup has a custom breakpoint for mobile styling as this works better
+    @media screen and (max-width: 600px) {
+      grid-template-columns: 1fr !important;
+    }
+  }
+
+  .sd-imagepicker__item {
+    position: relative;
+    border: 1px solid $gray-border;
+    border-radius: 2px;
+    padding: 10px 20px 20px 20px;
+    background: $white;
+    transition: border-color .25s ease;
+
+    &:hover {
+      border-color: $green;
+    }
+
+    &--checked {
+      border-color: $green;
+      border-width: 2px;
+    }
+  }
+
+  .sd-imagepicker__label {
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .sd-imagepicker__item-decorator {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    position: relative;
+  }
+
+  .sd-imagepicker__text {
+    font-family: var(--regular);
+    color: $gray-text-light;
+    font-size: $small-font-size;
+    display: block;
+    order: -1;
+    position: absolute;
+    left: 34px;
+    top: -5px;
+    z-index: 1;
+    line-height: 1;
+    text-align: left;
+    height: 40px;
+
+    strong {
+      font-family: var(--bold);
+      color: $gray-text;
+      display: block;
+    }
+
+    small {
+      font-size: $tiny-font-size;
+      color: $gray-text-light;
+      display: block;
+      margin-top: -12px;
+    }
+  }
+
+  .sd-imagepicker__image-container {
+    position: relative;
+    aspect-ratio: 540 / 433;
+  }
+
+  .sd-imagepicker__image {
+    width: 100%;
+    height: auto;
+    display: block;
+    padding: 100px 60px 0 60px;
+    background-color: $white;
+    pointer-events: none;
+  }
+
+  .terminology-label {
+    position: absolute;
+    top: 22%;
+    left: 55%;
+    transform: translateX(-50%);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, .2);
+    pointer-events: none;
+    z-index: 1;
+    background-color: $dark-bg-blue !important;
+    color: white !important;
+    padding: 10px;
+    width: auto;
+    font-size: 13px;
+    font-family: var(--medium);
+    line-height: 18px;
+    text-align: center;
+    border-radius: 3px;
+    text-transform: initial;
+
+    &::after {
+      content: "";
+      width: 0;
+      height: 0;
+      border-style: solid;
+      border-width: 5px 6px 0 6px;
+      border-color: $dark-bg-blue transparent transparent transparent;
+      bottom: -5px;
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    & > span {
+      display: none;
+    }
+  }
+
+  .sd-imagepicker__check-decorator {
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border: 1px solid $gray-border;
+    border-radius: 4px;
+    background: $white;
+    z-index: 2;
+    opacity: 1 !important;
+
+    &::before {
+      content: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 448 512' fill='%23ffffff'%3E%3Cpath d='M438.6 105.4c12.5 12.5 12.5 32.8 0 45.3l-256 256c-12.5 12.5-32.8 12.5-45.3 0l-128-128c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0L160 338.7 393.4 105.4c12.5-12.5 32.8-12.5 45.3 0z'/%3E%3C/svg%3E");
+      display: block;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 12px;
+      height: 12px;
+      opacity: 0;
+      transition: opacity .25s ease;
+    }
+
+    .sd-imagepicker__check-icon {
+      display: block;
+      width: 16px;
+      height: 16px;
+      fill: $white;
+      opacity: 0;
+      transition: opacity .25s ease;
+    }
+  }
+
+  .sd-imagepicker__item--checked .sd-imagepicker__check-decorator {
+    background: $green;
+    border-color: $green;
+
+    &::before {
+      opacity: 1;
+    }
+
+    .sd-imagepicker__check-icon {
+      opacity: 1;
+    }
+  }
+}
+
+.sd-selectlist {
+  font-family: var(--regular);
+  max-height: 200px;
+  color: $gray-text;
+}
+
+textarea.sd-comment__input {
+  white-space: nowrap;
+  overflow-x: auto;
+  overflow-y: hidden;
+  height: 20px;
+  line-height: 20px;
+  resize: none !important;
+}
+
+.sd-dropdown__filter-string-input::placeholder,
+.sd-dropdown__input {
+  font-family: var(--light);
+  color: $gray-text;
+}
+
+.sv-string-viewer {
+  display: block;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-align: left;
+
+  & .text-blue {
+    color: $logo-blue;
+  }
+}
+
+.sv-popup {
+  &.sv-popup--overlay.sv-popup--overlay .sv-popup__container {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    max-height: 100vh;
+    height: 100vh;
+  }
+
+  &.sv-popup--dropdown-overlay .sv-popup__body-footer {
+    padding-left: 4px;
+    padding-right: 4px;
+  }
+
+  &.sv-popup--overlay.sv-popup--overlay .sv-popup__body-content {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+  }
+
+  &.sv-popup--menu-popup .sv-popup__container {
+    border: 0;
+    border-radius: 4px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, .1), 0 8px 16px rgba(0, 0, 0, .1);
+  }
+
+  .sd-selectlist {
+    max-height: 100%;
+    padding: 5px;
+  }
+
+  .sd-selectlist__item {
+    padding: 0;
+    border-radius: 0;
+
+    &,
+    &:focus,
+    &--focused {
+      background: none;
+      box-shadow: none;
+    }
+  }
+
+  .sd-selectlist__item-body {
+    padding: 10px 14px;
+    border: 2px solid transparent;
+    border-radius: 4px;
+    line-height: 24px;
+  }
+
+  .sd-selectlist__item--focused .sd-selectlist__item-body {
+    border-color: #eaeaea;
+  }
+
+  .sd-selectlist__item--hovered .sd-selectlist__item-body {
+    background-color: #f8f8f8;
+  }
+
+  // the card touch devices get
+  &.sv-popup--menu-tablet .sv-popup__container,
+  &.sv-popup--menu-phone .sv-popup__container {
+    border-radius: 4px;
+  }
+
+  .sd-selectlist__filter-icon {
+    display: none;
+  }
+
+  .sd-selectlist__filter {
+    padding: 0;
+    border: 0;
+  }
+
+  .sv-popup__body-footer {
+    background-color: #f9f9f9;
+    border-top-color: #eaeaea;
+  }
+
+  // SurveyJS v2's default accent, which the Cancel link always had
+  .sv-popup__button .sd-action__title {
+    color: #19b394;
+  }
+
+  .sd-selectlist__input {
+    padding: 4px 4px 4px 8px;
+    border: 1px solid $gray-border;
+    border-radius: 2px;
+
+    &::placeholder {
+      font-family: var(--light);
+      color: $gray-text;
+    }
+
+    &:focus {
+      box-shadow: none;
+      border-color: $green;
+    }
+  }
+
+  &.sv-popup--overlay.sv-popup--overlay .sv-popup__button {
+    flex: 1 1 auto;
+    background-color: $logo-blue;
+    font: $medium-font-weight 14px var(--medium);
+    height: 45px;
+    padding: 0 20px;
+    border: 0;
+    border-radius: 2px;
+    color: $white;
+
+    &:hover,
+    &:focus {
+      border :0;
+      box-shadow: none;
+    }
+  }
+}
+
+.setup--confirmation-page {
+  padding-top: 0 !important;
+
+  .sd-page__title,
+  .sd-description {
+    font-family: var(--light);
+    font-weight: unset;
+    line-height: 1.2;
+    font-size: $headlines-font-size;
+    text-align: center;
+    margin-bottom: 10px;
+    width: 100%;
+
+    @media #{$sm} {
+      font-size: $lead-font-size;
+      padding: 0 15px;
+    }
+
+    .sv-string-viewer {
+      text-align: center;
+    }
+  }
+
+  .sd-description {
+    text-wrap: balance;
+    line-height: 1.5;
+    font-size: $standard-font-size;
+    max-width: 75%;
+    margin: 0 auto;
+
+    @media #{$md} {
+      max-width: 100%;
+    }
+
+    @media #{$sm} {
+      font-size: $tiny-font-size;
+    }
+  }
+
+  @media #{$sm} {
+    + .sv-components-container-contentBottom .sd-body__navigation {
+      padding-left: 15px !important;
+      padding-right: 15px !important;
+    }
+  }
+
+  .sd-root-modern--mobile & {
+    padding-top: 30px !important;
+  }
+}
+
+// Profile setup as modal on dashboard (A/B test)
+.profile-setup-modal {
+  padding: 40px;
+  min-height: 757px;
+  overflow-x: clip;
+  overflow-y: visible;
+  flex-direction: column;
+  background-color: $gray-bg-light;
+
+  &.in {
+    display: flex !important;
+  }
+
+  @media #{$sm} {
+    min-height: calc(100vh - 30px);
+  }
+
+  .modal-body {
+    max-height: none;
+    min-height: 0;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: unset;
+    padding: 0;
+  }
+
+  // v3 has no wrapper around the progress bar, so the track itself draws
+  // the dark header: 25px 40px around it, reaching the modal's edges
+  .sd-progress {
+    background-color: $gray-border;
+    padding: 0;
+    margin: -15px 0 25px;
+    border-radius: 4px;
+    overflow: hidden;
+    height: 6px !important;
+    min-height: 6px !important;
+    box-shadow:
+      0 0 0 25px $dark-bg-blue,
+      -15px 0 0 25px $dark-bg-blue,
+      15px 0 0 25px $dark-bg-blue;
+
+    @media #{$sm} {
+      margin: 0 0 15px;
+      box-shadow: 0 0 0 15px $dark-bg-blue;
+    }
+
+    .sd-progress__bar {
+      min-width: 5%;
+      border-radius: 0;
+    }
+  }
+
+  .setup-survey {
+    padding: 0;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .sd-root-modern,
+  .sd-root-modern__wrapper,
+  .sd-root-modern form,
+  .sd-container-modern {
+    flex: 1 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    overflow: unset;
+    min-height: 0;
+  }
+
+  .sd-root-modern .sd-progress {
+    display: block;
+  }
+
+  .sd-root-modern .sd-progress__bar {
+    min-width: 5%;
+  }
+
+  .sv-scroll__wrapper,
+  .sv-scroll__scroller,
+  .sv-scroll__container,
+  .sv-components-column--expandable {
+    flex: 1 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    min-height: 0;
+    overflow: unset;
+  }
+
+  .sv-components-row {
+    flex: 1 !important;
+    min-height: 0;
+  }
+
+  .sd-root-modern .sd-body {
+    justify-content: flex-start !important;
+    flex: 1 !important;
+    display: flex !important;
+    flex-direction: column !important;
+  }
+
+  .sd-body.sd-body--static {
+    padding: 0;
+    min-height: 0;
+  }
+
+  .sd-body__page {
+    overflow: auto;
+  }
+
+  .sv-action {
+    margin-top: 15px;
+  }
+
+  .sd-page {
+    padding-top: 25px !important;
+  }
+
+  .sv-components-container-contentBottom {
+    margin-top: auto !important;
+  }
+
+  .setup--confirmation-page {
+    .setup-animation {
+      height: 430px;
+      transform: scale(0.8) translateX(-4%) translateY(18%);
+      transform-origin: top center;
+
+      @media #{$sm} {
+        height: 240px;
+        transform: scale(1.4) translateY(18%);
+      }
+
+      @media #{$xs} {
+        transform: scale(0.9) translateY(35%);
+      }
+    }
+  }
+
+  .terminology-label {
+    top: 30%;
+  }
+
+  @media #{$sm} {
+    padding: 15px !important;
+  }
+
+  @media screen and (max-width: 600px) {
+    .sd-root-modern .sd-imagepicker {
+      gap: 10px;
+    }
+
+    .sd-imagepicker__item {
+      padding: 10px;
+    }
+
+    .sd-imagepicker__item-decorator {
+      display: flex;
+      flex-direction: row-reverse;
+      gap: 15px;
+      justify-content: flex-end;
+      position: relative;
+      align-items: flex-start;
+    }
+
+    .sd-imagepicker__image-container {
+      position: static;
+    }
+
+    .sd-imagepicker__image {
+      display: none;
+    }
+
+    .sd-imagepicker__text {
+      position: static !important;
+      margin: 0 0 40px 25px;
+      height: auto;
+
+      strong {
+        line-height: 1.8;
+      }
+    }
+
+    .terminology-label {
+      top: unset;
+      transform: none;
+      bottom: 0;
+      left: 0;
+      background-color: transparent !important;
+      color: $gray-text-light !important;
+      font-family: var(--light-italic);
+      padding: 0;
+      box-shadow: none;
+      margin-left: 40px;
+
+      &::after {
+        display: none;
+      }
+
+      & > span {
+        display: inline;
+      }
+    }
+  }
+}

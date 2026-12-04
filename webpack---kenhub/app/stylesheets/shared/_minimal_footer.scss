@@ -1,0 +1,61 @@
+@use "../site/variables" as *;
+
+// The compact footer of shared/_minimal_footer.html.haml: a row of institution
+// logos and the four legal links.
+//
+// It lives here rather than in site/modules/_footer.scss so that a landing page
+// can pull it into its own critical CSS bundle. modules/_footer.scss only ships
+// inside application.css, which is deferred behind <noscript> for visitors, so a
+// page relying on it renders its footer unstyled on first paint.
+//
+// Self contained on purpose: the background used to be inherited from the bare
+// `footer` element rule in modules/_footer.scss, which is not loaded when this
+// partial is used on its own.
+.minimal-footer {
+  background-color: #ececec;
+  padding: 16px 0;
+  margin: 0;
+  position: sticky;
+  min-height: 56px;
+  top: 100%;
+
+  .links {
+    display: flex;
+    gap: 30px;
+    font-size: $mini-font-size;
+    justify-content: flex-end;
+    margin: 0;
+    flex-wrap: wrap;
+
+    @media #{$md} {
+      justify-content: center;
+    }
+  }
+
+  .logos {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex: 0 1;
+
+    @media #{$md} {
+      justify-content: center;
+      margin-bottom: 16px;
+    }
+
+    @media #{$xs} {
+      flex-direction: column;
+      align-items: center;
+      margin-bottom: 30px;
+    }
+
+    img {
+      max-height: 24px;
+      // the markup also carries .grayscale, but that lives in modules/_gray.scss
+      // and is 55 lines of legacy filter hacks for the one declaration that
+      // still matters. Declaring it here keeps the logos grey without dragging
+      // all of that into a critical bundle.
+      filter: grayscale(1);
+    }
+  }
+}

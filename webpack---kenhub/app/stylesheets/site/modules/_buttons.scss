@@ -1,0 +1,559 @@
+@use "../variables" as *;
+
+.btn {
+  transition: all 0.2s ease-out;
+  display: inline-flex;
+  gap: 4px;
+  // needs to be defined specifically because the default on IE11 is row
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  font: $medium-font-weight 14px var(--medium);
+  padding: 0px 20px;
+  line-height: 18px;
+  height: 45px;
+  border-radius: 2px;
+  text-align: center;
+  color: white;
+  text-transform: uppercase;
+  border: 0;
+  margin-right: 14px;
+  background-color: #adb3b9;
+  cursor: pointer;
+  text-decoration: none;
+  -webkit-appearance: none;
+  appearance: none;
+  white-space: normal;
+
+  &:hover,
+  &:focus,
+  &:active {
+    outline: none;
+    color: white;
+    background-color: $gray-text-light;
+  }
+
+  &.btn-primary {
+    background-color: $logo-blue;
+
+    &:hover,
+    &:focus,
+    &:active {
+      background-color: $logo-blue-darkened;
+    }
+
+    &:disabled, &.loading {
+      background-color: $gray-text-light;
+      cursor: not-allowed;
+    }
+  }
+
+  &.btn-disabled {
+    cursor: default;
+    background-color: #adb3b9 !important;
+
+    &:hover {
+      cursor: default;
+      background-color: #adb3b9 !important;
+    }
+  }
+
+  &.btn-red {
+    background-color: $red;
+
+    &:hover,
+    &:focus {
+      background-color: $red-darkened;
+    }
+  }
+
+  &.btn--premium {
+    background-color: #40252b;
+
+    &:hover {
+      background-color: #270C12;
+    }
+  }
+
+  &.btn--white {
+    background-color: $white;
+    color: $logo-blue;
+    border: 1px solid $logo-blue;
+
+    &:hover,
+    &:focus,
+    &:active {
+      background-color: #0099ff14;
+      color: $logo-blue-darkened;
+      border: 1px solid $logo-blue-darkened;
+    }
+
+    &:disabled {
+      background-color: $white;
+      border-color: $gray-text-light;
+      color: $gray-text-light;
+      cursor: not-allowed;
+    }
+
+    & > .ladda-spinner > div > div > div {
+      background: $logo-blue !important;
+    }
+  }
+
+  &.btn--red {
+    background-color: $white;
+    color: $red;
+    border: 1px solid $red;
+
+    &:hover,
+    &:focus,
+    &:active {
+      background-color: $red-bg-light;
+      color: $red-darkened;
+      border: 1px solid $red-darkened;
+    }
+
+    &:disabled {
+      background-color: $white;
+      border-color: $gray-text-light;
+      color: $gray-text-light;
+      cursor: not-allowed;
+    }
+
+    & > .ladda-spinner > div > div > div {
+      background: $red !important;
+    }
+  }
+
+  &.btn-light {
+    background-color: $logo-blue-lightest;
+    color: $logo-blue;
+  }
+
+  &.btn--green {
+    background-color: $green;
+    border: 1px solid $green;
+
+    &:hover,
+    &:focus,
+    &:active {
+      background-color: $green-darkened;
+      color: $white;
+      border: 1px solid $green-darkened;
+    }
+  }
+
+  &.btn--gold {
+    background-color: $gold;
+    border: 1px solid $gold;
+
+    &:hover,
+    &:focus,
+    &:active {
+      background-color: $gold-darkened;
+      color: $white;
+      border: 1px solid $gold;
+    }
+
+    &:disabled {
+      background-color: $white;
+      border-color: $gray-text-light;
+      color: $gray-text-light;
+      cursor: not-allowed;
+    }
+
+    & > .ladda-spinner > div > div > div {
+      background: $gold !important;
+    }
+  }
+
+  &.btn--link {
+    background-color: transparent;
+    color: $logo-blue;
+
+    &:hover,
+    &:active {
+      background-color: #0099ff14;
+      color: $logo-blue-darkened;
+      box-shadow: none;
+    }
+
+    &.btn--link-grey {
+      color: $gray-text-lightest;
+
+      &:hover,
+      &:active {
+        background-color: transparent;
+        color: $gray-text-light;
+      }
+    }
+  }
+
+  &.btn-block {
+    display: flex;
+    margin-bottom: 10px;
+    float: none;
+    margin-right: 0;
+    width: 100%;
+  }
+
+  &.btn-small {
+    margin-right: 0;
+    line-height: 15px;
+    height: 32px;
+    font-size: 10px;
+    padding: 0 12px;
+
+    @media #{$md} {
+      display: inline-flex;
+    }
+  }
+
+  &.btn-tiny {
+    margin-right: 0;
+    line-height: 20px;
+    height: 20px;
+    border-radius: 4px;
+    padding: 0 6px;
+    margin: 0;
+    text-transform: uppercase;
+    font: $medium-font-weight 10px var(--medium);
+
+    @media #{$md} {
+      display: inline-flex;
+    }
+  }
+
+  &.btn-big {
+    height: 58px;
+    padding: 0 37px;
+    margin-right: 0;
+
+    @media #{$md} {
+      display: inline-flex;
+    }
+
+    @media #{$xs} {
+      padding: 0px 20px;
+      height: 45px;
+    }
+  }
+
+  &.btn-outline {
+    border: 1px solid $gray-border;
+    background-color: $white;
+    color: $gray-text-lightest;
+
+    &:not([disabled]):focus,
+    &:not([disabled]):hover {
+      color: $logo-blue;
+      border-color: $logo-blue;
+    }
+
+    &:disabled {
+      cursor: not-allowed;
+    }
+  }
+
+  &.btn-pill {
+    border-radius: 100px;
+  }
+
+  &--mobile-sidebar {
+    background-color: #3b5063;
+    width: 63px;
+    text-transform: none;
+    padding: 0 10px;
+    width: auto;
+  }
+
+  &.text-left {
+    justify-content: flex-start;
+  }
+
+  &.pull-right {
+    margin-right: 0;
+  }
+
+  & > .attached {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    margin-left: -20px;
+    height: 45px;
+    border-right: 1px solid #FFF;
+    width: 45px;
+    margin-right: 15px;
+  }
+
+  & + a:not(.btn)  {
+    display: inline-flex;
+    font-size: $tiny-font-size;
+    color: $gray-text;
+    margin-top: 14px;
+  }
+
+  &.btn-link {
+    background-color: transparent;
+    color: $logo-blue;
+    padding: 0 10px;
+  }
+
+  &.btn-text-link {
+    background-color: transparent;
+    color: $logo-blue;
+    padding: 0;
+    margin: 0;
+    height: auto;
+    text-transform: unset;
+    font-family: inherit;
+    font-size: inherit;
+
+    @media #{$md} {
+      display: inline-flex;
+    }
+
+    &.btn-red {
+      color: $red;
+
+      &:hover,
+      &:focus {
+        color: $red-darkened;
+        background-color: transparent;
+      }
+    }
+
+    &:disabled {
+      color: $gray-text-light;
+      cursor: not-allowed;
+    }
+  }
+
+  @media #{$md} {
+    display: flex;
+    margin-right: 0px;
+
+    + .btn {
+      margin-top: 5px;
+    }
+  }
+}
+
+.btn-group {
+  display: flex;
+  justify-content: center;
+  margin: 10px 0 20px;
+  list-style: none;
+  padding: 0;
+
+  & .active {
+    &,
+    &:active,
+    &:focus {
+      background-color: $logo-blue;
+      color: $white;
+    }
+  }
+
+  & .btn {
+    margin: 0;
+    border-radius: 0;
+    min-width: 180px;
+    border-right: 0;
+
+    &:hover {
+      border-right: 0;
+    }
+  }
+
+  & li:first-of-type .btn {
+    border-radius: 2px 0 0 2px;
+  }
+
+  & li:last-of-type .btn {
+    border-radius: 0 2px 2px 0;
+    border-right: 1px solid $logo-blue;
+  }
+}
+
+.btn-toggle-group {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 20px;
+
+  &:empty {
+    display: none;
+  }
+
+  & .container {
+    display: inline-flex;
+    padding: 4px;
+    gap: 4px;
+    margin: 0 auto;
+    border-radius: 3px;
+    background-color: $white;
+  }
+
+  & .toggle {
+    border-radius: 2px;
+    padding: 8px;
+    min-width: 120px;
+    font-size: $tiny-font-size;
+    font-family: var(--medium);
+    color: $gray-text;
+    border: 0;
+    appearance: none;
+    background-color: transparent;
+    cursor: pointer;
+    transition: background-color .25s ease;
+
+    &:not(.active):hover {
+      background-color: $light-blue;
+    }
+
+    &.active {
+      background-color: $logo-blue;
+      color: $white;
+    }
+
+    & .subtitle {
+      font-family: var(--light);
+      font-size: 11px;
+    }
+  }
+}
+
+.l-hero .hero-video-button {
+  float: right;
+  font-size: 170px;
+  color: $logo-blue;
+  padding-right: 100px;
+  padding-top: 175px;
+  cursor: pointer;
+  padding-left: 100px;
+
+  &:hover {
+    color: $logo-blue-darkened;
+  }
+
+  @media #{$md} {
+    display: none;
+  }
+}
+
+// used to reset default browser button styling
+.btn--block-no-styles {
+  padding: 0;
+  margin: 0;
+  border: 0;
+  width: 100%;
+  margin-bottom: 10px;
+
+  & > .btn-block {
+    margin-bottom: 0;
+  }
+}
+
+// Google Sign-In Material Button
+// https://developers.google.com/identity/branding-guidelines
+
+.gsi-material-button {
+  -moz-user-select: none;
+  -webkit-user-select: none;
+  -ms-user-select: none;
+  -webkit-appearance: none;
+  background-color: #fff;
+  background-image: none;
+  border: 1px solid #747775;
+  border-radius: 20px;
+  box-sizing: border-box;
+  color: #1f1f1f;
+  cursor: pointer;
+  font-family: "Roboto Google Sign-in", "Roboto", arial, sans-serif;
+  font-size: 14px;
+  height: 40px;
+  letter-spacing: 0.25px;
+  outline: none;
+  overflow: hidden;
+  padding: 0 12px;
+  position: relative;
+  text-align: center;
+  transition: background-color 0.218s, border-color 0.218s;
+  vertical-align: middle;
+  white-space: nowrap;
+  width: auto;
+  min-width: min-content;
+
+  .gsi-material-button-icon {
+    height: 20px;
+    min-width: 20px;
+    width: 20px;
+  }
+
+  .gsi-material-button-content-wrapper {
+    align-items: center;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    height: 100%;
+    justify-content: space-between;
+    position: relative;
+    width: 100%;
+    gap: 10px;
+  }
+
+  .gsi-material-button-contents {
+    flex-grow: 1;
+    font-family: "Roboto Google Sign-in", "Roboto", arial, sans-serif;
+    font-weight: 500;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    vertical-align: top;
+    justify-content: center;
+  }
+
+  .gsi-material-button-state {
+    transition: opacity 0.218s;
+    bottom: 0;
+    left: 0;
+    opacity: 0;
+    position: absolute;
+    right: 0;
+    top: 0;
+  }
+
+  &:disabled {
+    cursor: default;
+    background-color: rgba(255, 255, 255, 0.38);
+    border-color: rgba(31, 31, 31, 0.12);
+
+    .gsi-material-button-contents,
+    .gsi-material-button-icon {
+      opacity: 38%;
+    }
+  }
+
+  &:not(:disabled):active,
+  &:not(:disabled):focus {
+    .gsi-material-button-state {
+      background-color: #303030;
+      opacity: 12%;
+    }
+  }
+
+  &:not(:disabled):hover {
+    .gsi-material-button-state {
+      background-color: #303030;
+      opacity: 8%;
+    }
+  }
+}
+
+// Align icons when using Ladda
+
+.ladda-label {
+  display: inline-flex !important;
+  gap: 4px;
+  align-items: center;
+}

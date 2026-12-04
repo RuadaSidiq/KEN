@@ -1,0 +1,150 @@
+@use "../variables" as *;
+
+.sale-header-banner {
+  width: 100%;
+  background: linear-gradient(90deg, #09f 0%, #2cc1d2 50%, #5ed29f 100%);
+  position: static;
+  top: 0;
+  z-index: 1000;
+
+  &.hidden {
+    display: none;
+  }
+}
+
+.sale-header-banner__inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 10px 20px;
+  flex-wrap: wrap;
+  color: $white;
+
+  @media #{$md} {
+    gap: 8px;
+    padding: 10px 15px;
+  }
+
+  @media #{$xs} {
+    gap: 6px;
+    padding: 8px 10px;
+  }
+
+  & > p {
+    margin: 0;
+    flex-wrap: wrap;
+    flex-direction: row;
+    display: flex;
+    color: $white;
+    font-family: var(--regular);
+    justify-content: center;
+
+    & > span {
+      text-align: center;
+      font-size: $small-font-size;
+    }
+  }
+
+  & > div {
+    gap: 10px;
+    flex-wrap: wrap;
+    flex-direction: row;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+}
+
+.sale-header-banner__text {
+  font-size: $small-font-size;
+  white-space: nowrap;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 4px;
+
+  @media #{$xs} {
+    font-size: $tiny-font-size;
+    white-space: normal;
+    text-align: center;
+  }
+}
+
+.sale-header-banner__countdown {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  flex-shrink: 0;
+
+  // Style the groups emitted by StructuredTickingClock under this scope
+  .pricing-offer__countdown-group {
+    width: 40px;
+    height: 35px;
+    background: rgba(0, 0, 0, 0.15);
+    border-radius: 4px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    @media #{$xs} {
+      width: 34px;
+      height: 34px;
+    }
+  }
+
+  .pricing-offer__countdown-number {
+    font-size: 16px;
+    font-family: var(--medium);
+    line-height: 1;
+    color: $white;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .pricing-offer__countdown-label {
+    font-size: 6px;
+    font-family: var(--regular);
+    line-height: 1;
+    color: $white;
+    margin-top: 2px;
+    text-transform: uppercase;
+  }
+
+  .pricing-offer__countdown-separator {
+    font-size: 16px;
+    font-family: var(--medium);
+    line-height: 1;
+    color: $white;
+    align-self: flex-start;
+    padding-top: 6px;
+  }
+}
+
+.sale-header-banner__cta {
+  display: flex;
+  align-items: center;
+  background-color: $white;
+  color: $logo-blue;
+  font-family: var(--medium);
+  font-size: $smallest-font-size;
+  line-height: 12px;
+  padding: 8px 13px;
+  border-radius: 2px;
+  white-space: nowrap;
+  text-transform: uppercase;
+  gap: 4px;
+
+
+  @media (hover: hover) {
+    &:hover {
+      opacity: 0.85;
+    }
+  }
+
+  @media #{$xs} {
+    padding: 6px 12px;
+    font-size: $smallest-font-size;
+  }
+}

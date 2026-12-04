@@ -1,0 +1,124 @@
+@use "../variables" as *;
+
+.badge {
+  font-size: 14px;
+  font-family: var(--regular);
+  color: #FFF;
+  line-height: 1.2;
+  text-align: center;
+  padding: 6px 15px;
+  background-color: $green;
+  display: inline-flex;
+  align-items: center;
+  border-radius: 10rem;
+  min-height: 30px;
+
+  &.badge--small {
+    font-size: $smallest-font-size;
+    font-family: var(--medium);
+    min-height: 22px;
+    line-height: 1.2;
+    padding: 4px 10px;
+    text-transform: uppercase;
+    margin: 0;
+  }
+
+  &.badge--tiny {
+    font-size: $smallest-font-size;
+    font-family: var(--medium);
+    line-height: 1;
+    padding: 4px 6px;
+    text-transform: uppercase;
+    margin: 0;
+    min-height: 0;
+    gap: 4px;
+
+    & .fa {
+      font-size: 9px;
+      margin-bottom: 1px;
+    }
+  }
+
+  &--gray {
+    background-color: $white;
+    border: 1px solid $gray-border;
+    color: $gray-text-lightest;
+  }
+
+  &--gold {
+    background-color: $gold;
+    color: $gold-text;
+    @include gold-shimmer(10s);
+  }
+
+  &--regular-gold {
+    background-color: $gold;
+  }
+
+  &--blue {
+    background-color: $logo-blue;
+  }
+
+  &--light-blue {
+    background-color: $logo-blue-lightest;
+    color: $logo-blue;
+  }
+
+  &--blue-light {
+    background-color: $logo-blue-bg;
+    color: $logo-blue;
+  }
+
+  &--red {
+    background-color: $red;
+  }
+
+  &--red-darkened {
+    background-color: $red-darkened;
+  }
+
+  &--green {
+    background-color: $green;
+  }
+
+  &--green-light {
+    background-color: $green-bg-light;
+    color: $green-darkened;
+  }
+
+  &.badge--no-uppercase {
+    text-transform: none;
+  }
+
+  &--green-darkened {
+    background-color: $green-darkened;
+  }
+
+  &--dark-blue {
+    background-color: $dark-bg-blue;
+  }
+
+  &--purple {
+    background-color: $purple;
+  }
+
+  &--orange {
+    background-color: $orange;
+  }
+
+  &--plum {
+    background-color: $plum;
+  }
+
+  &--cranberry {
+    background-color: $cranberry;
+  }
+
+  &--darker-green {
+    background-color: $darker-green;
+  }
+}
+
+a.badge:hover {
+  color: $white;
+}
