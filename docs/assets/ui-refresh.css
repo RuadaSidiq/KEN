@@ -1,0 +1,534 @@
+/* ==========================================================================
+   Kenhub homepage — UI refresh
+   --------------------------------------------------------------------------
+   Additive stylesheet. Loads AFTER the existing critical CSS and
+   application-*.css. It removes no classes, scripts or assets, so all
+   Stimulus controllers (slideout, headroom, background_video, toast, …),
+   tracking attributes and A/B experiment classes keep working.
+   To roll back: remove the single <link> to this file.
+   Brand palette is unchanged: #09f blue, #3a5062 slate, #5ed29f green.
+   ========================================================================== */
+
+:root {
+  --kh-blue: #09f;
+  --kh-blue-dark: #0077d9;
+  --kh-slate: #3a5062;
+  --kh-slate-dark: #2b3d4b;
+  --kh-green: #5ed29f;
+  --kh-green-text: #1f9e6a;
+  --kh-text: #33404a;
+  --kh-muted: #5b6670;
+  --kh-surface: #f5f8fb;
+  --kh-border: #e3e9ef;
+  --kh-radius-sm: 8px;
+  --kh-radius: 14px;
+  --kh-radius-lg: 22px;
+  --kh-shadow-sm: 0 1px 2px rgba(20, 40, 60, .06), 0 2px 8px rgba(20, 40, 60, .06);
+  --kh-shadow: 0 2px 4px rgba(20, 40, 60, .05), 0 12px 32px rgba(20, 40, 60, .10);
+  --kh-shadow-lg: 0 4px 8px rgba(20, 40, 60, .06), 0 24px 56px rgba(20, 40, 60, .16);
+  --kh-ease: cubic-bezier(.2, .7, .2, 1);
+  --kh-container: 1120px;
+}
+
+/* --------------------------------------------------------------------------
+   0. Accessibility foundations
+   -------------------------------------------------------------------------- */
+.kh-skip-link {
+  position: absolute;
+  left: 16px;
+  top: -100px;
+  z-index: 10000;
+  padding: 12px 18px;
+  border-radius: var(--kh-radius-sm);
+  background: #fff;
+  color: var(--kh-slate);
+  font-family: var(--medium);
+  box-shadow: var(--kh-shadow);
+  transition: top .2s var(--kh-ease);
+}
+.kh-skip-link:focus { top: 16px; }
+
+body.home a:focus-visible,
+body.home button:focus-visible,
+body.home [tabindex]:focus-visible {
+  outline: 3px solid var(--kh-blue);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+body.home .l-hero a:focus-visible,
+body.home .callout a:focus-visible,
+body.home .benefits__row--feature a:focus-visible {
+  outline-color: #fff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.home *,
+  body.home *::before,
+  body.home *::after {
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+html { scroll-behavior: smooth; }
+
+/* --------------------------------------------------------------------------
+   1. Layout width — use more of today's wide screens (desktop only)
+   -------------------------------------------------------------------------- */
+@media screen and (min-width: 1024px) {
+  body.home .l-container,
+  body.home .l-topbar .l-topbar-container {
+    max-width: var(--kh-container);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   2. Buttons
+   -------------------------------------------------------------------------- */
+body.home .btn.btn-primary {
+  border-radius: 999px;
+  padding-left: 28px;
+  padding-right: 28px;
+  letter-spacing: .02em;
+  box-shadow: 0 6px 18px rgba(0, 153, 255, .35);
+  transition: transform .2s var(--kh-ease), box-shadow .2s var(--kh-ease), background-color .2s var(--kh-ease);
+}
+body.home .btn.btn-primary:hover,
+body.home .btn.btn-primary:focus-visible {
+  background-color: var(--kh-blue-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(0, 153, 255, .45);
+}
+body.home .btn.btn-primary:active { transform: translateY(0); }
+
+/* --------------------------------------------------------------------------
+   3. Desktop top bar — one clean, sticky navigation row
+   -------------------------------------------------------------------------- */
+@media screen and (min-width: 1024px) {
+  body.home .l-topbar {
+    position: sticky;
+    top: 0;
+    z-index: 80;
+    background-color: rgba(58, 80, 98, .96);
+    -webkit-backdrop-filter: saturate(140%) blur(10px);
+    backdrop-filter: saturate(140%) blur(10px);
+    border-bottom: 1px solid rgba(255, 255, 255, .08);
+    box-shadow: 0 4px 20px rgba(20, 40, 60, .12);
+  }
+  body.home .l-topbar .l-topbar-container {
+    height: 72px;
+    padding: 0 32px;
+    gap: 6px;
+  }
+  /* Logo sits inside the bar instead of hanging over the hero */
+  body.home .l-topbar a.logo {
+    position: absolute;
+    left: 32px;
+    top: 12px;
+    width: 48px;
+    height: 48px;
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  body.home .l-topbar a.logo svg {
+    width: 48px;
+    height: 48px;
+    border-radius: 10px;
+  }
+  body.home .l-topbar .l-navigation__tagline {
+    display: block;
+    left: 96px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 13px;
+    line-height: 1.3;
+    color: rgba(255, 255, 255, .85);
+  }
+  body.home .l-topbar .l-topbar-item,
+  body.home .l-topbar .l-topbar-item > a,
+  body.home .l-topbar .dropdown-toggle {
+    color: rgba(255, 255, 255, .9);
+    font-size: 14px;
+    font-family: var(--medium);
+  }
+  body.home .l-topbar .l-topbar-item {
+    padding: 8px 14px;
+    border-radius: 999px;
+    transition: background-color .2s var(--kh-ease), color .2s var(--kh-ease);
+  }
+  body.home .l-topbar a.l-topbar-item:hover,
+  body.home .l-topbar .dropdown.l-topbar-item:hover {
+    background-color: rgba(255, 255, 255, .1);
+    color: #fff;
+  }
+  body.home .l-topbar .dropdown-toggle { padding: 0; }
+  body.home .l-topbar .dropdown-toggle svg { fill: currentColor; }
+  body.home .l-topbar .dropdown-toggle > span { display: inline-flex; align-items: center; gap: 6px; }
+  body.home .l-topbar .dropdown-toggle > svg { margin-left: 4px; }
+  /* "Register" (last item) becomes the primary call to action */
+  body.home .l-topbar .l-topbar-container > a.l-topbar-item:last-child {
+    margin-left: 6px;
+    padding: 10px 20px;
+    background-color: var(--kh-blue);
+    color: #fff;
+    box-shadow: 0 4px 14px rgba(0, 153, 255, .35);
+  }
+  body.home .l-topbar .l-topbar-container > a.l-topbar-item:last-child:hover {
+    background-color: var(--kh-blue-dark);
+  }
+  body.home .l-topbar .dropdown-menu {
+    border-radius: var(--kh-radius-sm);
+    box-shadow: var(--kh-shadow);
+    border: 1px solid var(--kh-border);
+    overflow: hidden;
+  }
+}
+
+/* Mobile top bar: slightly roomier, crisp shadow */
+body.home .l-topbar-mobile {
+  box-shadow: 0 2px 14px rgba(20, 40, 60, .18);
+}
+body.home .l-topbar-mobile .toggle-button { cursor: pointer; }
+
+/* --------------------------------------------------------------------------
+   4. Hero
+   -------------------------------------------------------------------------- */
+body.home .l-hero {
+  background:
+    radial-gradient(1200px 500px at 85% 20%, rgba(0, 153, 255, .22), transparent 60%),
+    radial-gradient(800px 400px at 0% 100%, rgba(94, 210, 159, .14), transparent 60%),
+    linear-gradient(180deg, var(--kh-slate) 0%, var(--kh-slate-dark) 100%);
+  overflow: hidden;
+}
+@media screen and (min-width: 1024px) {
+  body.home .l-hero { padding-top: 96px; padding-bottom: 96px; }
+  body.home .l-hero .hero h1 {
+    font-size: 64px;
+    line-height: 1.08;
+    letter-spacing: -.01em;
+  }
+}
+body.home .l-hero .hero h1 strong,
+body.home .hero-lead-magnet__headline strong {
+  color: var(--kh-blue);
+  background: linear-gradient(90deg, #3db4ff, #5ed29f);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+body.home .l-hero .hero > p {
+  color: rgba(255, 255, 255, .86);
+  font-size: 19px;
+}
+body.home .l-hero .hero .btn.btn-primary {
+  height: auto;
+  padding-top: 16px;
+  padding-bottom: 16px;
+  font-size: 15px;
+}
+body.home .hero-social-proof__text,
+body.home .hero-social-proof__text p,
+body.home .hero-social-proof__rating { color: rgba(255, 255, 255, .9); }
+
+/* --------------------------------------------------------------------------
+   5. Section headings — consistent rhythm
+   -------------------------------------------------------------------------- */
+body.home h2 { text-wrap: balance; }
+body.home .student-success-collage__heading,
+body.home .quality-commitment > h2,
+body.home .topics > h2,
+body.home .experts h2 {
+  letter-spacing: -.01em;
+  margin-bottom: 36px;
+}
+
+/* --------------------------------------------------------------------------
+   6. "Real Kenhub students" — cards instead of loose text
+   -------------------------------------------------------------------------- */
+body.home .student-success-collage__list {
+  max-width: none;
+  gap: 18px;
+}
+body.home .student-success-collage__item {
+  padding: 18px 20px;
+  background: #fff;
+  border: 1px solid var(--kh-border);
+  border-radius: var(--kh-radius);
+  box-shadow: var(--kh-shadow-sm);
+  transition: transform .25s var(--kh-ease), box-shadow .25s var(--kh-ease), border-color .25s var(--kh-ease);
+}
+body.home .student-success-collage__item:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--kh-shadow);
+  border-color: rgba(0, 153, 255, .35);
+}
+body.home .student-success-collage__avatar {
+  width: 56px;
+  height: 56px;
+  box-shadow: 0 0 0 3px rgba(0, 153, 255, .15);
+}
+body.home .student-success-collage__achievement {
+  font-size: 15px;
+  color: var(--kh-text);
+}
+body.home .student-success-collage__meta { color: var(--kh-muted); }
+/* Field of study as a pill tag instead of a highlighter mark */
+body.home .student-success-collage__field {
+  display: inline-block;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background-color: rgba(0, 153, 255, .1);
+  color: #0072c2;
+  font-family: var(--medium);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+/* --------------------------------------------------------------------------
+   7. Benefits
+   -------------------------------------------------------------------------- */
+body.home .benefits .benefits__row--equal > .image > img {
+  border-radius: var(--kh-radius-lg);
+}
+body.home .benefits .benefits__row--equal h2 { margin-bottom: 24px; }
+body.home .benefits .benefits__list li {
+  align-items: flex-start;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--kh-text);
+}
+body.home .benefits .benefits__list li .circle {
+  margin-top: 0;
+  box-shadow: 0 0 0 4px rgba(94, 210, 159, .2);
+}
+body.home .benefits .benefits__list li .circle svg { fill: #fff; }
+
+/* Feature (video) row — keep the dark panel inside the video frame */
+body.home .benefits .benefits__row--feature .content .video {
+  border-radius: var(--kh-radius-lg);
+  overflow: hidden;
+  box-shadow: var(--kh-shadow-lg);
+}
+body.home .benefits .benefits__row--feature .text {
+  border-radius: var(--kh-radius);
+  box-shadow: var(--kh-shadow-lg);
+  background: linear-gradient(160deg, rgba(58, 80, 98, .97), rgba(43, 61, 75, .97));
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+body.home .benefits .benefits__row--feature .text .green { color: var(--kh-green); }
+body.home .benefits .benefits__row--feature .video-play-overlay__icon {
+  box-shadow: 0 0 0 10px rgba(255, 255, 255, .25), var(--kh-shadow);
+}
+@media screen and (min-width: 1024px) {
+  body.home .benefits .benefits__row--feature { margin: 40px 0; }
+  body.home .benefits .benefits__row--feature .content {
+    margin-right: 0;
+    padding-right: 32px;
+  }
+  body.home .benefits .benefits__row--feature .text { margin-right: 0; }
+}
+
+/* --------------------------------------------------------------------------
+   8. Call-out bands
+   -------------------------------------------------------------------------- */
+body.home .callout {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(600px 300px at 100% 0%, rgba(0, 153, 255, .3), transparent 60%),
+    radial-gradient(500px 260px at 0% 100%, rgba(94, 210, 159, .2), transparent 60%),
+    var(--kh-slate);
+}
+body.home .l-container .callout {
+  border-radius: var(--kh-radius-lg);
+  box-shadow: var(--kh-shadow);
+}
+body.home .callout h2 { margin-bottom: 28px; }
+body.home .callout .btn.btn-primary {
+  height: auto;
+  padding-top: 16px;
+  padding-bottom: 16px;
+  font-size: 15px;
+}
+
+/* --------------------------------------------------------------------------
+   9. Quality commitment
+   -------------------------------------------------------------------------- */
+body.home .quality { gap: 24px; }
+body.home .quality__item {
+  padding: 28px 20px;
+  border-radius: var(--kh-radius);
+  background: var(--kh-surface);
+  border: 1px solid var(--kh-border);
+}
+body.home .quality__desc { color: var(--kh-text); }
+body.home .quality-commitment a,
+body.home .experts .text-center a {
+  font-family: var(--medium);
+  text-decoration: none;
+}
+body.home .quality-commitment a:hover,
+body.home .experts .text-center a:hover { text-decoration: underline; }
+
+/* --------------------------------------------------------------------------
+   10. "Explore our content" — modern article cards
+   -------------------------------------------------------------------------- */
+body.home .topics__topicboxes { gap: 24px; }
+body.home .topics__topicboxes .topicbox {
+  background: #fff;
+  border: 1px solid var(--kh-border);
+  border-radius: var(--kh-radius);
+  box-shadow: var(--kh-shadow-sm);
+  text-decoration: none;
+  transition: transform .25s var(--kh-ease), box-shadow .25s var(--kh-ease), border-color .25s var(--kh-ease);
+}
+body.home .topics__topicboxes .topicbox:hover,
+body.home .topics__topicboxes .topicbox:focus-visible {
+  transform: translateY(-4px);
+  box-shadow: var(--kh-shadow-lg);
+  border-color: rgba(0, 153, 255, .4);
+}
+body.home .topics__topicboxes .topicbox__img {
+  border-bottom: 1px solid var(--kh-border);
+  overflow: hidden;
+}
+body.home .topics__topicboxes .topicbox__img img {
+  transition: transform .4s var(--kh-ease);
+}
+body.home .topics__topicboxes .topicbox:hover .topicbox__img img { transform: scale(1.04); }
+body.home .topics__topicboxes .topicbox__content { padding: 22px 22px 24px; }
+body.home .topics__topicboxes .topicbox__title {
+  font-size: 19px;
+  font-family: var(--medium);
+}
+body.home .topics__topicboxes .topicbox__description {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--kh-muted);
+  margin-bottom: 18px;
+}
+body.home .topics__topicboxes .topicbox__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--kh-blue);
+  font-family: var(--medium);
+  font-size: 14px;
+  text-decoration: none;
+}
+body.home .topics__topicboxes .topicbox__cta::after {
+  content: "→";
+  transition: transform .2s var(--kh-ease);
+}
+body.home .topics__topicboxes .topicbox:hover .topicbox__cta::after { transform: translateX(4px); }
+body.home .topics .text-center p {
+  color: var(--kh-muted);
+  font-size: 16px;
+}
+
+/* --------------------------------------------------------------------------
+   11. Testimonials
+   -------------------------------------------------------------------------- */
+body.home .recommendations > h2 { line-height: 1.25; }
+body.home .recommendations__testimonials { gap: 24px; }
+body.home .recommendation {
+  position: relative;
+  padding: 44px 32px 30px;
+  background: var(--kh-surface);
+  border: 1px solid var(--kh-border);
+  border-radius: var(--kh-radius-lg);
+}
+body.home .recommendation::before {
+  content: "“";
+  position: absolute;
+  top: 6px;
+  left: 26px;
+  font-size: 72px;
+  line-height: 1;
+  color: var(--kh-blue);
+  opacity: .25;
+  font-family: Georgia, serif;
+}
+body.home .recommendation .recommendation-quote {
+  margin-bottom: 24px;
+  color: var(--kh-text);
+}
+body.home .recommendation .recommendation-name { font-family: var(--medium); }
+body.home .recommendation .recommendation-info { color: var(--kh-muted); font-size: 14px; }
+body.home .recommendations + hr { display: none; }
+
+/* --------------------------------------------------------------------------
+   12. Experts
+   -------------------------------------------------------------------------- */
+body.home .experts { background: var(--kh-surface); }
+body.home .experts > .l-container > p {
+  max-width: 720px;
+  margin-left: auto;
+  margin-right: auto;
+  color: var(--kh-muted);
+}
+body.home .experts .img > img {
+  box-shadow: 0 0 0 4px #fff, 0 6px 18px rgba(20, 40, 60, .18);
+  transition: transform .25s var(--kh-ease);
+}
+body.home .experts .expert:hover .img > img { transform: translateY(-3px) scale(1.04); }
+body.home .experts .name { color: var(--kh-text); margin-top: 4px; }
+body.home .experts .title { color: var(--kh-muted); }
+
+/* --------------------------------------------------------------------------
+   13. Footer
+   -------------------------------------------------------------------------- */
+body.home footer { background-color: #f3f6f9; border-top: 1px solid var(--kh-border); }
+body.home footer .logos .images img {
+  filter: grayscale(1);
+  opacity: .7;
+  transition: filter .25s var(--kh-ease), opacity .25s var(--kh-ease);
+}
+body.home footer .logos .images img:hover { filter: none; opacity: 1; }
+body.home .l-sitemap__section .l-sitemap__title,
+body.home .l-sitemap__section .l-sitemap__title a {
+  color: var(--kh-slate);
+  font-family: var(--medium);
+  letter-spacing: .06em;
+  font-size: 13px;
+  text-decoration: none;
+}
+body.home .l-sitemap__section ul a,
+body.home .l-sitemap__section p a {
+  color: var(--kh-muted);
+  text-decoration: none;
+  transition: color .15s ease;
+}
+body.home .l-sitemap__section ul a:hover,
+body.home .l-sitemap__section p a:hover {
+  color: var(--kh-blue);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+body.home .l-sitemap__section p a { color: var(--kh-blue); }
+/* Social icons: visible white glyphs on slate, brand blue on hover */
+body.home footer .icons-container { gap: 8px; }
+body.home footer .icons-container .circle {
+  width: 38px;
+  height: 38px;
+  background-color: var(--kh-slate);
+  color: #fff;
+  transition: background-color .2s var(--kh-ease), transform .2s var(--kh-ease);
+}
+body.home footer .icons-container .circle svg { fill: currentColor; width: 16px; height: 16px; }
+body.home footer .icons-container .circle:hover {
+  background-color: var(--kh-blue);
+  transform: translateY(-2px);
+}
+body.home footer .l-container > .bottom-line {
+  border-top: 1px solid var(--kh-border);
+  padding-top: 28px;
+  padding-bottom: 36px;
+}
+
+/* Feature panel sits on dark slate: keep its list text light */
+body.home .benefits .benefits__row--feature .text .benefits__list li {
+  color: rgba(255, 255, 255, .88);
+}
