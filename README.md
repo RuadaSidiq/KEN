@@ -1,3 +1,27 @@
+# Kenhub concept: standalone rebuild
+
+**Live:** https://ken-bay.vercel.app/site/ (or the root URL once Vercel redeploys with `vercel.json`)
+
+`site/` is a from-scratch static rebuild that uses only the assets from the original homepage save:
+no backend, no sign-in, no links out to kenhub.com. Plain HTML, CSS and JavaScript, no build step.
+
+| Page | What it does |
+|---|---|
+| `#/` Home | Redesigned homepage: hero, student stories, benefits, quality, content, testimonials, experts |
+| `#/library` | All topics with search and region filters, plus your quiz progress |
+| `#/quizzes` | The same library, framed around testing yourself |
+| `#/topic/<slug>` | Overview sections, key facts and a multiple-choice quiz with instant feedback |
+| `#/experts` | The expert team |
+
+Quiz best scores are saved in the browser (localStorage), so no account is needed.
+Content lives in `site/data.js`: add a topic by adding an object there and an image in `site/assets/img/topics/`.
+
+Run locally: `cd site && python3 -m http.server 8000`, then open http://localhost:8000
+
+A small banner and footer note mark it as a design concept, not the official Kenhub website.
+
+---
+
 # Kenhub homepage: UI refresh
 
 ## What's in this folder
