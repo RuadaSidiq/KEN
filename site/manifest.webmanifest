@@ -1,0 +1,12 @@
+{
+  "name": "Kenhub concept: learn anatomy faster",
+  "short_name": "Kenhub concept",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#3A5062",
+  "theme_color": "#0099FF",
+  "icons": [
+    { "src": "assets/img/app-icon-192.png", "type": "image/png", "sizes": "192x192", "purpose": "any maskable" }
+  ]
+}

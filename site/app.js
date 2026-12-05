@@ -5,6 +5,7 @@
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const strip = html => html.replace(/<[^>]+>/g, '');
   const bySlug = Object.fromEntries(D.topics.map(t => [t.slug, t]));
+  const ic = (name, cls = '') => `<svg class="ic ${cls}" aria-hidden="true" focusable="false"><use href="assets/img/icons.svg#fa-${name}"></use></svg>`;
 
   /* ---------- progress (this browser only) ---------- */
   const KEY = 'kh-concept-progress';
@@ -14,7 +15,7 @@
   const best = slug => progress[slug];
   const scoreTag = t => {
     const b = best(t.slug);
-    return b ? `<span class="score">Best ${b.score}/${b.total}</span>` : '<span class="score score--none">Not started</span>';
+    return b ? `<span class="score">${ic('trophy')}Best ${b.score}/${b.total}</span>` : '<span class="score score--none">Not started</span>';
   };
 
   /* ---------- shared pieces ---------- */
@@ -43,12 +44,12 @@
             <h1>Learn anatomy <strong>faster</strong></h1>
             <p>Start learning in less than 60 seconds. No account, no sign-in: pick a topic and go.</p>
             <div class="hero__ctas">
-              <a class="btn" href="#/library">Start learning →</a>
-              <a class="btn btn--ghost" href="#/quizzes">Test yourself</a>
+              <a class="btn" href="#/library">Start learning ${ic('arrow-right')}</a>
+              <a class="btn btn--ghost" href="#/quizzes">${ic('graduation-cap')}Test yourself</a>
             </div>
             <div class="proof">
-              <div class="proof__faces">${s.slice(0, 4).map(x => `<img src="assets/img/students/${x.img}.webp" alt="" width="34" height="34">`).join('')}</div>
-              <div>Trusted by <strong>7.6M+</strong> students <span class="proof__stars" aria-label="Rated 4.8 out of 5">★★★★★</span> 4.8</div>
+              <div class="proof__faces">${[1, 2, 3, 4].map(n => `<img src="assets/img/students/avatar-${n}.webp" alt="" width="34" height="34">`).join('')}</div>
+              <div>Trusted by <strong>7.6M+</strong> students <span class="proof__stars" role="img" aria-label="Rated 4.8 out of 5">${ic('star').repeat(5)}</span> 4.8</div>
             </div>
           </div>
           <img class="hero__img" src="assets/img/hero.webp" alt="Friendly cartoon organs studying anatomy" width="520" height="560">
@@ -102,6 +103,19 @@
               <li>No sign-up needed to start</li>
             </ul>
           </div>
+        </div>
+      </section>
+
+      <section class="section" style="padding-bottom:0">
+        <div class="wrap bundle">
+          <div>
+            <span class="tag">Anatomy Starter Bundle</span>
+            <h2>Study guides, cheat sheets and labeling worksheets</h2>
+            <p>Kenhub’s free Starter Bundle pairs the <strong>Ultimate Anatomy Study Guide</strong> with printable cheat sheets and labeling diagrams, so you can revise away from the screen.</p>
+            <p class="bundle__note">The PDF downloads are part of the full Kenhub product and aren’t included in this concept. The topics and quizzes here are free to use right now.</p>
+            <a class="btn" href="#/library">Explore the topics ${ic('arrow-right')}</a>
+          </div>
+          <img src="assets/img/starter-bundle.webp" alt="Covers of the Ultimate Anatomy Study Guide, a lower limb muscle cheat sheet and a labeling worksheet" width="946" height="310" loading="lazy">
         </div>
       </section>
 
@@ -160,7 +174,8 @@
       const done = D.topics.filter(t => best(t.slug)).length;
       const quizzes = mode === 'quizzes';
       return `
-      <header class="page-head"><div class="wrap">
+      <header class="page-head page-head--art"><div class="wrap">
+        <img class="page-head__art" src="assets/img/organs.webp" alt="" width="388" height="545">
         <h1>${quizzes ? 'Quizzes' : 'Content library'}</h1>
         <p>${quizzes ? 'Pick a topic, answer the questions and get instant feedback. Your best score is saved in this browser.' : 'Overviews, key facts and a quiz for every topic. Everything is open: no account needed.'}</p>
         <div class="progress-bar" aria-hidden="true"><span style="width:${Math.round(done / D.topics.length * 100)}%"></span></div>
@@ -169,7 +184,7 @@
       <div class="wrap">
         <div class="toolbar">
           <label class="search"><span class="sr" hidden>Search topics</span>
-            <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+            ${ic('search')}
             <input id="q" type="search" placeholder="Search topics, e.g. nerves" aria-label="Search topics" autocomplete="off">
           </label>
           <div class="chips" role="group" aria-label="Filter by region">
@@ -253,8 +268,8 @@
     const answer = k => {
       const ans = t.quiz[i][2], btns = box.querySelectorAll('.option'), fb = document.getElementById('fb');
       btns.forEach((b, n) => { b.disabled = true; if (n === ans) b.classList.add('is-right'); else if (n === k) b.classList.add('is-wrong'); });
-      if (k === ans) { right++; fb.textContent = 'Correct!'; fb.className = 'feedback ok'; }
-      else { fb.textContent = `Not quite. The answer is ${L[ans]}: ${t.quiz[i][1][ans]}.`; fb.className = 'feedback no'; }
+      if (k === ans) { right++; fb.innerHTML = `${ic('check')}Correct!`; fb.className = 'feedback ok'; }
+      else { fb.innerHTML = `${ic('times')}Not quite. The answer is ${L[ans]}: ${esc(t.quiz[i][1][ans])}.`; fb.className = 'feedback no'; }
       const last = i === t.quiz.length - 1;
       const nb = document.getElementById('next');
       nb.innerHTML = `<button class="btn" type="button">${last ? 'See my score' : 'Next question →'}</button>`;
@@ -268,7 +283,7 @@
       const pct = Math.round(right / total * 100);
       const msg = pct === 100 ? 'Perfect score. You’ve mastered this topic!' : pct >= 60 ? 'Nice work. Review the sections above and try for 100%.' : 'Keep at it. Re-read the overview and try again.';
       box.innerHTML = `${head}<div class="result">
-        <p class="result__score">${right}/${total}</p><p>${msg}</p>
+        ${ic('trophy', 'result__icon')}<p class="result__score">${right}/${total}</p><p>${msg}</p>
         <p style="color:var(--muted);font-size:14px">Best score: ${progress[slug].score}/${total} (saved in this browser)</p>
         <div class="quiz__actions"><button class="btn" type="button" id="retry">Try again</button><a class="btn btn--light" href="#/library">Next topic</a></div></div>`;
       document.getElementById('qc').textContent = 'Finished';
@@ -318,6 +333,7 @@
   });
 
   document.getElementById('footer-topics').innerHTML = D.topics.map(t => `<li><a href="#/topic/${t.slug}">${esc(t.title)}</a></li>`).join('');
+  if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
   window.addEventListener('hashchange', route);
   route();
 }

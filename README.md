@@ -2,7 +2,7 @@
 
 **Live:** https://ken-bay.vercel.app/site/ (or the root URL once Vercel redeploys with `vercel.json`)
 
-`site/` is a from-scratch static rebuild that uses only the assets from the original homepage save:
+`site/` is a from-scratch static rebuild that uses only the assets from the original homepage save (see [ASSETS.md](ASSETS.md) for exactly what is and isn’t used):
 no backend, no sign-in, no links out to kenhub.com. Plain HTML, CSS and JavaScript, no build step.
 
 | Page | What it does |
